@@ -43,7 +43,7 @@ const TYPE_BADGE: Record<ProductType, { label: string; bg: string; text: string 
   prmf: { label: "Retiree medical", bg: "#EAF1FA", text: "#33557A" },
 };
 
-// Which vehicle IDs map to which product type for the "Recommended for you" strip.
+// Which vehicle IDs map to which product type for the "Related to your answers" strip.
 const VEHICLE_TO_TYPE: Partial<Record<VehicleId, ProductType>> = {
   mmf: "mmf",
   ifb: "tbill",
@@ -172,15 +172,15 @@ function RecommendedStrip({ vehicleId }: { vehicleId: VehicleId }) {
 
   const label =
     vehicleId === "mmf"
-      ? "Your journey matched you with a Money Market Fund"
+      ? "Your answers point to money market funds as one kind of product people use for goals like yours"
       : vehicleId === "ifb"
-        ? "Your journey matched you with T-Bills / Infrastructure Bonds"
-        : "Your journey matched you with a SACCO";
+        ? "Your answers point to T-bills and infrastructure bonds as one kind of product people use for goals like yours"
+        : "Your answers point to a SACCO as one kind of product people use for goals like yours";
 
   return (
     <section className="mb-6 rounded-2xl border-2 border-accent bg-accent-soft p-4">
       <p className="text-sm font-semibold text-warning">
-        Recommended for you
+        Related to your answers
       </p>
       <p className="mt-0.5 text-sm font-semibold text-primary">{label}</p>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -189,7 +189,7 @@ function RecommendedStrip({ vehicleId }: { vehicleId: VehicleId }) {
         ))}
       </div>
       <p className="mt-2 text-xs text-faint">
-        Based on your 5-question snapshot.{" "}
+        Based on your 5-question snapshot. Information, not advice: check the provider is licensed before you commit.{" "}
         <Link href="/profile" className="underline hover:text-primary">
           Retake the journey →
         </Link>

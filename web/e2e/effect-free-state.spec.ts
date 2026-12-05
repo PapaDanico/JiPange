@@ -16,7 +16,7 @@ test("a planner strategy disappears when the numbers it was built for change", a
   await amount.fill("40000");
   await expect(amount).toHaveValue("40000");
 
-  await page.getByRole("button", { name: /get my strategy/i }).click();
+  await page.getByRole("button", { name: /see an example/i }).click();
   const retry = page.getByRole("button", { name: /try a different strategy/i });
   await expect(retry).toBeVisible();
 
@@ -25,7 +25,7 @@ test("a planner strategy disappears when the numbers it was built for change", a
 
   await amount.fill("55000");
   await expect(retry).toBeHidden();
-  await expect(page.getByRole("button", { name: /get my strategy/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /see an example/i })).toBeVisible();
   await expect(page.getByRole("button", { name: "Save this goal to my plan" })).toBeEnabled();
 });
 
