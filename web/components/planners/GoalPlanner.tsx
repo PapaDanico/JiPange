@@ -1084,7 +1084,7 @@ export default function GoalPlanner({ config }: { config: GoalConfig }) {
               onClick={fetchStrategy}
               className="h-12 w-full rounded-full bg-primary text-base font-medium text-white transition-colors hover:bg-primary-deep"
             >
-              Where should this money live? Get my strategy →
+              Where is this kind of money often kept? See an example →
             </button>
           )}
 
@@ -1092,7 +1092,7 @@ export default function GoalPlanner({ config }: { config: GoalConfig }) {
             <div className="space-y-4">
               <div className="rounded-2xl border-2 border-accent bg-accent-soft p-5">
                 <h3 className="text-sm font-semibold text-accent-ink">
-                  Recommended home for this money
+                  Where this kind of money is often kept
                 </h3>
                 <p className="mt-1 text-lg font-semibold text-primary">{strategy.vehicle}</p>
                 <p className="mt-1 text-sm text-ink-soft">{strategy.why}</p>

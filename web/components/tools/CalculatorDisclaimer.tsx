@@ -64,6 +64,11 @@ export default function CalculatorDisclaimer({
       {extraNotes?.map((note) => (
         <p key={note}>{note}</p>
       ))}
+      <p>
+        What this leaves out: your own circumstances, any fee or tax not named on this page, and
+        anything that changes after the dates shown. It works only from the figures you typed
+        and the dated sources above. It is information, not advice.
+      </p>
       {payroll ? (
         <p>
           For guidance only. Verify against your payslip and check your exact figures at{" "}

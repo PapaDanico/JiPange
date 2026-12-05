@@ -202,7 +202,7 @@ export default function ShaHealthCalculator() {
 
           {/* Top-up recommendation */}
           <ResultCard
-            label={`Recommended private top-up cost (${result.privateTopUpLabel})`}
+            label={`Typical private top-up cost (${result.privateTopUpLabel})`}
             value={`${formatKES(result.privateTopUpRange.low)} – ${formatKES(result.privateTopUpRange.high)}/month`}
             sublabel="Estimate for a SHA top-up plan filling the key gaps above. Get quotes from CIC, ICEA Lion, or Jubilee Insurance."
             tone="warning"
@@ -215,7 +215,7 @@ export default function ShaHealthCalculator() {
           />
 
           <ShareResultButton
-            message={`🏥 *My SHA Health Coverage Gap*\n\nSHA contribution: ${formatKES(result.monthlyContribution)}/month\nRecommended top-up: ${formatKES(result.privateTopUpRange.low)}–${formatKES(result.privateTopUpRange.high)}/month\nTotal health budget: ${formatKES(result.totalMonthlyHealthBudget.low)}–${formatKES(result.totalMonthlyHealthBudget.high)}/month\n\nCheck yours → jipangefinance.org/tools/sha-health`}
+            message={`🏥 *My SHA Health Coverage Gap*\n\nSHA contribution: ${formatKES(result.monthlyContribution)}/month\nTypical top-up: ${formatKES(result.privateTopUpRange.low)}–${formatKES(result.privateTopUpRange.high)}/month\nTotal health budget: ${formatKES(result.totalMonthlyHealthBudget.low)}–${formatKES(result.totalMonthlyHealthBudget.high)}/month\n\nCheck yours → jipangefinance.org/tools/sha-health`}
           />
 
           <ProductLinks
