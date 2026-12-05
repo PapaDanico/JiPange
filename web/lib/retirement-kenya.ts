@@ -106,13 +106,21 @@ import { currentInflation, tbillRate } from "./rates-feed";
  * retirement-kenya.test.ts said so. The long-bond figures above were not
  * re-measured and are July's; only the two liquid instruments moved the call.
  *
+ * Re-read on 2026-12-05, after November CPI rose again to 7.6%: the money
+ * market fund's real yield (11.5% gross, 15% WHT) fell to 1.98% and the
+ * canary went red, 0.48pp over its 0.25pp allowance. The default went from
+ * 2.5% to 2.0% in the same change, the same reasoning as the 3% -> 2.5% step:
+ * the assumption must stay reachable by a money market fund with no skill and
+ * no lock-up. The 364-day bill's real yield on the same feed is about 0.04%,
+ * so the default still sits above it. The bound in the test was not touched.
+ *
  * Today's Kenyan real yields are extraordinary, and that is precisely why a
  * thirty-year plan must not assume them. They are a fiscal moment, not a
  * constant — the same reason lib/projections.ts keeps a long-run inflation
  * assumption instead of quoting this month's print. Planning at 6% real is
  * planning on the government still needing to borrow this expensively in 2056.
  *
- * 2.5% is chosen to sit (it was 3% until 2026-11-01):
+ * 2.0% is chosen to sit (it was 2.5% until 2026-12-05, 3% until 2026-11-01):
  *   - BELOW every long-bond real yield on the board today, so the plan does not
  *     depend on the current moment persisting;
  *   - AT the real yield of a money market fund, i.e. reachable with no skill,
@@ -123,7 +131,7 @@ import { currentInflation, tbillRate } from "./rates-feed";
  * If it turns out conservative, the plan finishes early. That is the direction
  * to be wrong in.
  */
-export const REAL_RETURN_DEFAULT = 0.025;
+export const REAL_RETURN_DEFAULT = 0.02;
 
 /**
  * How much of today's LIVING costs a household still needs the day it retires.
