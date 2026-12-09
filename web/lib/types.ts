@@ -54,14 +54,6 @@ export const actionPlanSchema = z.array(actionPlanItemSchema).length(3);
 export type ActionPlanItem = z.infer<typeof actionPlanItemSchema>;
 export type ActionPlan = z.infer<typeof actionPlanSchema>;
 
-export const generatePlanRequestSchema = z.object({
-  profile: profileSchema,
-  calculations: z.object({
-    netMonthly: z.number(),
-    savingsCapacity: z.number(),
-  }),
-});
-
 // ── Goal planner (reverse-engineered goal → strategy) ──
 
 // Bounds are generous but finite: this endpoint is unauthenticated and each

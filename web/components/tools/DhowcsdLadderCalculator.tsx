@@ -192,7 +192,7 @@ export default function DhowcsdLadderCalculator() {
           </p>
           <ProductLinks
             products={MMF_LINKS.slice(0, 2)}
-            heading="MMFs to park in while building to Ksh 50,000"
+            heading={`MMFs to park in while building to ${formatKES(DHOWCSD_BILL_MINIMUM)}`}
           />
         </div>
       )}
