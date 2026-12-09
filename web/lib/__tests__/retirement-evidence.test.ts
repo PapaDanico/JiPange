@@ -107,24 +107,4 @@ describe("the retirement evidence", () => {
     expect(body, "entries are rendered without their sources").toMatch(/\{e\.source\}/);
     expect(body, "entries are rendered without their claims").toMatch(/\{e\.claim\}/);
   });
-
-  it("keeps the planner's benchmark prose derived rather than retyped", () => {
-    /* This sentence read "50% here is roughly 37% of income" — a worked example
-     * for a default that had since moved to 25%, quoting the reader a figure
-     * they were not on. It must now come from the constants. */
-    const ui = readFileSync(
-      new URL("../../components/planners/GoalPlanner.tsx", import.meta.url),
-      "utf8"
-    );
-    expect(ui).toContain("asShareOfIncome(replacement)");
-    expect(ui).toContain("REPLACEMENT_BENCHMARKS");
-    expect(
-      ui,
-      "the stale worked example is back — 50% is not the default"
-    ).not.toMatch(/50% here is roughly/);
-    expect(
-      ui,
-      "the cross-tool gap is hand-written again; it was 15% in prose and 65% in fact"
-    ).not.toMatch(/roughly 15% more/);
-  });
 });

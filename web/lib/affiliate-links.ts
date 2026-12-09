@@ -1,4 +1,5 @@
 import { tbillRate } from "./rates-feed";
+import { DHOWCSD_BILL_MINIMUM } from "./market-2026";
 
 export type ProductType = "mmf" | "tbill" | "sacco" | "pension" | "prmf";
 
@@ -685,7 +686,9 @@ export const PRODUCT_LINKS: ProductLink[] = [
     // net, and sat directly beneath a ladder card quoting the correct 8.4%.
     yieldPct: tbillRate(364)?.netEAY ?? undefined,
     yieldBasis: "net",
-    minKes: 50000,
+    // The feed's own minimum bid for a bill (100,000), not a typed figure: this card
+    // said 50,000 while the ladder beside it said 100,000.
+    minKes: DHOWCSD_BILL_MINIMUM,
     regulator: "CBK",
     liquidity: "91 / 182 / 364-day terms",
     tagline: "Government-backed; competitive sovereign yield",

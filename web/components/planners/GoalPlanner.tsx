@@ -12,12 +12,6 @@ import {
   type PlanItemInput,
 } from "@/lib/goal-planner";
 import { buildGoalStrategy } from "@/lib/native-plan";
-import { LIVING_REPLACEMENT_AT_RETIREMENT, planKenyanRetirement } from "@/lib/retirement-kenya";
-import {
-  ASSUMED_SAVINGS_RATE,
-  REPLACEMENT_BENCHMARKS,
-  asShareOfIncome,
-} from "@/lib/retirement-evidence";
 import { inflationAdjust } from "@/lib/projections";
 import { educationPrefill } from "@/lib/planner-prefill";
 import { getStoredCalculations, getStoredGoals, getStoredProfile, saveStoredGoal } from "@/lib/storage";
@@ -39,95 +33,6 @@ const FEASIBILITY_BADGE: Record<
 
 const DEPOSIT_PERCENTAGES = [10, 15, 20, 30];
 const COVER_MONTHS = [3, 6, 9, 12];
-const RETIREMENT_INCOMES = [30_000, 50_000, 100_000, 150_000];
-/**
- * Two numbers decide a retirement pot, and conflating them is how this page
- * went wrong twice in one day.
- *
- *   pot = (monthly spending NOW x REPLACEMENT) x 12 / WITHDRAWAL
- *
- * REPLACEMENT — how much of today's spending you still need once retired.
- * WITHDRAWAL  — how much of the pot you draw each year, after inflation.
- *
- * They pull in OPPOSITE directions, which is the trap. Lowering the withdrawal
- * rate makes the pot BIGGER (pot = income / rate), so "be more conservative
- * about returns" and "I need a smaller number" are not the same instruction.
- * The page first shipped 4% with no replacement at all — implicitly assuming a
- * retiree needs 100% of their working spending forever — and a first attempt at
- * fixing it cut the withdrawal rate to 2%, which doubled the target rather than
- * reducing it. Both are now explicit and both are adjustable, because the
- * honest answer is that the reader's own two judgements drive this, not ours.
- *
- * KENYAN DEFAULTS
- *
- * 25% replacement, imported from retirement-kenya.ts so both tools share it.
- * The full reasoning and the benchmarks it stands against are recorded there
- * and in retirement-evidence.ts — short version: it applies to LIVING costs
- * only, medical is pre-funded separately through a post-retirement medical
- * fund, and it is BELOW the RBA's 75%-of-income target and Kenya's observed
- * 43%. That is the operator's stand, taken with the evidence in view. It is a
- * slider because a household whose obligations do not retire needs more.
- *
- * 4% withdrawal. Held rather than lowered, now that replacement carries the
- * conservatism. Note what it makes this: a roughly 30-year DRAWDOWN, not an
- * income that never stops — a pot that never depletes needs 1 / real return,
- * which at a defensible Kenyan 2-3% real means 33-50x annual, not 25x. The
- * page says which it is, and lowering the slider toward 2% turns it back into
- * a perpetuity for a reader who wants that.
- *
- * See retirement-kenya.ts for the fuller model, which prices living costs and
- * medical as separate streams instead of applying any multiple at all.
- */
-/* Imported, not restated. The two retirement tools disagreed by 1.79x because
- * each held its own private view of this number — and the fuller model held
- * its view implicitly, as the absence of a step-down, which is the hardest
- * kind of assumption to notice. One constant now, checked by
- * lib/__tests__/retirement-models-agree.test.ts. */
-const REPLACEMENT_DEFAULT = LIVING_REPLACEMENT_AT_RETIREMENT;
-const WITHDRAWAL_DEFAULT = 0.04;
-/* 25% is the default and the floor of the range. Everything above it exists
- * for the reader whose costs do not fall that far — most obviously anyone
- * still supporting family, since that obligation does not retire when they do.
- * The benchmarks rendered beside the control show where each choice sits
- * against the RBA's 75% and Kenya's observed 43%. */
-const REPLACEMENT_CHOICES = [0.25, 0.4, 0.5, 0.6, 0.8];
-const WITHDRAWAL_CHOICES = [0.02, 0.03, 0.04, 0.05];
-
-/** The one place the arithmetic lives. */
-function potFor(monthlyNow: number, replacement: number, withdrawal: number): number {
-  return Math.round((monthlyNow * replacement * 12) / withdrawal);
-}
-
-/**
- * How much MORE the full model asks for than this page does — measured, not
- * asserted.
- *
- * The sentence pointing readers at /tools/fire-number claimed "roughly 15%
- * more". It was true when written and was 65% by the time anyone checked: the
- * replacement rate moved, and a hand-typed comparison between two tools cannot
- * survive either of them changing. So it is computed here from the model
- * itself, at a representative household.
- *
- * Representative, and the choices matter: a 35-year-old retiring at 60 with a
- * tenth of spending going on medical cover. The gap is driven almost entirely
- * by that medical share — the model prices medical as a rising stream while
- * everything else falls — so a household spending more on cover sees a bigger
- * gap than this. The number is rounded to the nearest 5% because presenting it
- * to the percentage point would imply a precision the representative inputs do
- * not have.
- */
-const FULLER_MODEL_UPLIFT = (() => {
-  const income = 100_000;
-  const medical = income * 0.1;
-  const full = planKenyanRetirement({
-    currentAge: 35,
-    retirementAge: 60,
-    currentMonthlyExpenses: income - medical,
-    currentMonthlyMedical: medical,
-  }).capitalRequiredKes;
-  const quick = potFor(income, REPLACEMENT_DEFAULT, WITHDRAWAL_DEFAULT);
-  return Math.round(((full / quick - 1) * 100) / 5) * 5;
-})();
 const MAX_CHILDREN = 5;
 const CHILD_TIMELINE_MAX = 18;
 
@@ -173,9 +78,6 @@ export default function GoalPlanner({ config }: { config: GoalConfig }) {
   const [coverMonths, setCoverMonths] = useState(6); // emergency: months of cover
   const [price, setPrice] = useState(""); // home: property price
   const [depositPct, setDepositPct] = useState(20); // home: deposit %
-  const [income, setIncome] = useState(""); // retirement: monthly spending TODAY
-  const [replacement, setReplacement] = useState(REPLACEMENT_DEFAULT);
-  const [withdrawal, setWithdrawal] = useState(WITHDRAWAL_DEFAULT);
 
   const [currentSavings, setCurrentSavings] = useState("");
   const [annualReturn, setAnnualReturn] = useState(config.defaultAnnualReturn * 100);
@@ -255,18 +157,6 @@ export default function GoalPlanner({ config }: { config: GoalConfig }) {
     setDepositPct(nextPct);
     const p = positiveAmount(nextPrice);
     if (p !== null) setAmount(String(Math.round((p * nextPct) / 100)));
-  }
-
-  function applyIncome(
-    nextIncome: string,
-    nextReplacement = replacement,
-    nextWithdrawal = withdrawal
-  ) {
-    setIncome(nextIncome);
-    setReplacement(nextReplacement);
-    setWithdrawal(nextWithdrawal);
-    const inc = positiveAmount(nextIncome);
-    if (inc !== null) setAmount(String(potFor(inc, nextReplacement, nextWithdrawal)));
   }
 
   function updateChild(index: number, patch: Partial<ChildGoal>) {
@@ -374,9 +264,6 @@ export default function GoalPlanner({ config }: { config: GoalConfig }) {
     }
     if (config.builder === "price-deposit" && Number(price) > 0) {
       return `${depositPct}% deposit on a ${formatKES(amountOrZero(price))} property`;
-    }
-    if (config.builder === "income" && Number(income) > 0) {
-      return `target income ${formatKES(amountOrZero(income))}/month for life via the 4% rule`;
     }
     return undefined;
   }
@@ -656,122 +543,6 @@ export default function GoalPlanner({ config }: { config: GoalConfig }) {
                 repayments.
               </p>
             </div>
-          </div>
-        )}
-
-        {/* Retirement builder: desired monthly income → pot via the 4% rule */}
-        {config.builder === "income" && (
-          <div className="space-y-3">
-            <NumberField
-              id="goal-income"
-              label="What you spend a month now (today's money)"
-              value={income}
-              onChange={(v) => applyIncome(v)}
-              placeholder="e.g. 50000"
-              suffix="Ksh/mo"
-            />
-            <div className="flex flex-wrap gap-2">
-              {RETIREMENT_INCOMES.map((inc) => (
-                <button
-                  key={inc}
-                  type="button"
-                  onClick={() => applyIncome(String(inc))}
-                  aria-pressed={income === String(inc)}
-                  className={chipClass(income === String(inc))}
-                >
-                  {formatKES(inc)}/mo
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-4">
-              <p className="block text-sm font-medium text-ink-soft">
-                How much of that will you still need once retired?
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {REPLACEMENT_CHOICES.map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => applyIncome(income, r, withdrawal)}
-                    aria-pressed={replacement === r}
-                    className={chipClass(replacement === r)}
-                  >
-                    {Math.round(r * 100)}%
-                  </button>
-                ))}
-              </div>
-              <p className="mt-1 text-xs text-faint">
-                Most spending falls: no commute, no school fees, usually no mortgage. Our
-                default is 25%, which assumes medical is pre-funded through a{" "}
-                <strong>post-retirement medical fund</strong>, where contributions are
-                tax-deductible to Ksh 15,000 a month and withdrawals for treatment are tax-free.
-                If you are NOT doing that, or you support family who will not retire when
-                you do, move this up.
-              </p>
-              {/* Derived from the selected chip, not written down. This
-                * sentence used to carry a worked example built on a 50%
-                * replacement, a default that had since moved to 25% — so it
-                * quoted the reader a figure they were not on. Anything
-                * stated as a number here now comes from the same constants the
-                * arithmetic uses. */}
-              <p className="mt-1 text-xs text-faint">
-                For scale: the Retirement Benefits Authority targets{" "}
-                {Math.round(REPLACEMENT_BENCHMARKS[0].shareOfIncome * 100)}% of final{" "}
-                <em>income</em>, and Kenyan middle-income earners average about{" "}
-                {Math.round(REPLACEMENT_BENCHMARKS[1].shareOfIncome * 100)}%. Because you are
-                entering <em>spending</em> rather than income, the{" "}
-                {Math.round(replacement * 100)}% you have chosen is roughly{" "}
-                {Math.round(asShareOfIncome(replacement) * 100)}% of income — assuming you save
-                about {Math.round(ASSUMED_SAVINGS_RATE * 100)}% of what you earn.
-              </p>
-            </div>
-
-            <div className="mt-4">
-              <p className="block text-sm font-medium text-ink-soft">
-                How much of the pot will you draw a year, after inflation?
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {WITHDRAWAL_CHOICES.map((w) => (
-                  <button
-                    key={w}
-                    type="button"
-                    onClick={() => applyIncome(income, replacement, w)}
-                    aria-pressed={withdrawal === w}
-                    className={chipClass(withdrawal === w)}
-                  >
-                    {Math.round(w * 100)}%
-                  </button>
-                ))}
-              </div>
-              <p className="mt-1 text-xs text-faint">
-                A lower rate needs a <strong>bigger</strong>{" "}pot, not a smaller one — it is the
-                slice you live on, so a thinner slice means a larger cake. At 4% the pot lasts
-                roughly 30 years; at 2–3% it need never run out, which is what Kenyan real
-                yields of 2–3% can support once today&apos;s unusually high rates normalise.
-              </p>
-            </div>
-
-            <p className="mt-3 text-xs text-faint">
-              This is the quick version: one figure in, one out. For a fuller
-              answer that prices medical cover separately — it keeps rising while
-              everything else falls — use the{" "}
-              <Link href="/planners/retirement" className="underline hover:text-primary">
-                retirement number tool
-              </Link>
-              . It asks for roughly {FULLER_MODEL_UPLIFT}% more, because it can see
-              the medical bill this page cannot.
-            </p>
-
-            <p className="mt-3 rounded-xl bg-canvas p-3 text-xs text-ink-soft">
-              {formatKES(amountOrZero(income))}/mo now × {Math.round(replacement * 100)}% ={" "}
-              <strong>{formatKES(Math.round(amountOrZero(income) * replacement))}/mo</strong> in
-              retirement, drawn at {Math.round(withdrawal * 100)}% a year →{" "}
-              <strong>
-                {formatKES(potFor(amountOrZero(income), replacement, withdrawal))}
-              </strong>
-              . An estimate, not a promise.
-            </p>
           </div>
         )}
 

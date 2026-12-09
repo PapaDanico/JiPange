@@ -1,4 +1,4 @@
-import { round2 } from "./money";
+import { round2, MAX_ANNUAL_RATE } from "./money";
 
 export interface AmortizationEntry {
   month: number;
@@ -54,7 +54,7 @@ export const MAX_TERM_MONTHS = 600;
  * this there is no loan to model, and the same empty result is returned as
  * for a zero principal rather than an answer made of NaN.
  */
-export const MAX_ANNUAL_RATE = 100;
+export { MAX_ANNUAL_RATE };
 
 /** Standard reducing-balance amortization: equal monthly payments, interest on the declining balance. */
 /**

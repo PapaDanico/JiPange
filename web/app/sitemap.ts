@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/site-config";
 
 const ROUTES = [
   "", "/about", "/partners", "/profile", "/profile/full", "/picture", "/plan", "/dashboard",
-  "/planners", "/planners/education", "/planners/home", "/planners/emergency",
+  "/planners", "/money-map", "/planners/education", "/planners/home", "/planners/emergency",
   "/planners/business", "/planners/retirement", "/planners/hustle", "/tools",
   ...[
     // The take-home, budget-split, payday-router, tax-shield and salary-negotiation
@@ -14,6 +14,7 @@ const ROUTES = [
     "kplc-optimizer", "fuliza-cost", "one-third-rule", "guarantor-shield",
     "chama", "20th-challenge", "debt-escape", "land-purchase",
     "salary", "sha-health", "school-fees-lifetime",
+    "where-to-save", "household-resilience",
   ].map((t) => `/tools/${t}`),
   "/terms", "/privacy", "/faq", "/glossary", "/support",
 ];
