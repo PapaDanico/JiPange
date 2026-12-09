@@ -95,3 +95,25 @@ describe("the tariff", () => {
     expect(r.totalRepaid).toBe(0);
   });
 });
+
+describe("fulizaMonthlyRatePct: the debt planner's Fuliza rate follows the balance", () => {
+  it("is the maintenance fee over a month, as a percent of the balance", async () => {
+    const { fulizaMonthlyRatePct, fulizaDailyFee, fulizaChargeableDays } = await import("../fuliza");
+    for (const b of [500, 5_000, 20_000, 60_000]) {
+      const expected = Math.round(((fulizaDailyFee(b) * fulizaChargeableDays(b, 30)) / b) * 10_000) / 100;
+      expect(fulizaMonthlyRatePct(b)).toBe(expected);
+    }
+  });
+  it("is regressive: a small balance costs a larger share than a big one", async () => {
+    const { fulizaMonthlyRatePct } = await import("../fuliza");
+    expect(fulizaMonthlyRatePct(500)!).toBeGreaterThan(fulizaMonthlyRatePct(60_000)!);
+  });
+  it("gives no rate for nothing, nonsense or an amount above the facility limit", async () => {
+    const { fulizaMonthlyRatePct, FULIZA_MAX_LIMIT } = await import("../fuliza");
+    for (const b of [0, -5, NaN, Infinity, FULIZA_MAX_LIMIT + 1]) expect(fulizaMonthlyRatePct(b)).toBeNull();
+  });
+  it("replaces the flat 32% preset, which the Fuliza tariff does not support", async () => {
+    const { PRESET_LENDERS } = await import("../debt");
+    expect(PRESET_LENDERS.find((p) => p.name === "Fuliza M-PESA")?.monthlyRatePct).toBeNull();
+  });
+});
