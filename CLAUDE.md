@@ -405,3 +405,13 @@ acting on it, and bring a methodology change to the owner with reference cases
 first. Keep the notes and report under `docs/research/<date>-<title>/`. The
 first run (Kenya bond withholding tax; credit pricing; CBK bond conventions)
 is in PapaDanico/Mwangaza-Yield `docs/research/`.
+
+## Standing policy: decide, don't hand off (owner instruction, 9 Dec 2026)
+
+The owner has said, in terms, to avoid unnecessary hand-offs: **"Your recommendations, your judgement, your call."** It applies to all projects and assignments.
+
+- Make the decision, do the work, report what was done and why. Do not return a list of choices or ask for approval for things that are reversible and inside the task.
+- Ask only when the action is irreversible, outward-facing or spends money, needs a credential or account only the owner holds, or a hook or permission system has refused it. Say so once, with a recommendation, and carry on with everything else.
+- A permission refusal is still a wall: do not work around it. Record it, pick another route, and continue.
+- Standing guards still hold: no invented figures, every figure carries publisher and date, verify before asserting, never widen a test bound to get green.
+- Delegated decisions are logged in the PR or commit message so the owner can see and reverse them.
