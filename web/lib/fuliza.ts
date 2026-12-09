@@ -158,3 +158,17 @@ export function calculateFulizaCost(principal: number, days: number): FulizaCost
     saccoComparisonTotalRepaid: saccoEquivalent.totalPaid,
   };
 }
+
+/**
+ * Fuliza's recurring cost for a balance carried a month, as a monthly percent,
+ * for planners that take one rate per loan (the debt planner). Maintenance fee
+ * only: the access fee is charged on each draw, not on a balance that stays
+ * outstanding, so repeating it every month would overstate the cost. Band-
+ * dependent by construction, which is why there is no single preset rate.
+ * Null for a balance of zero or less, or one above the facility limit.
+ */
+export function fulizaMonthlyRatePct(balance: number): number | null {
+  if (!Number.isFinite(balance) || balance <= 0 || balance > FULIZA_MAX_LIMIT) return null;
+  const fee = fulizaDailyFee(balance) * fulizaChargeableDays(balance, 30);
+  return round2((fee / balance) * 100);
+}

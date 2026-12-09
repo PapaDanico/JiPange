@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { fulizaMonthlyRatePct } from "@/lib/fuliza";
 import { calculateDebtStack, compareStrategies, effectiveAprPct, monthlyRateOrNull, PRESET_LENDERS, type DebtStrategy } from "@/lib/debt";
 import { assumedMmfYieldPct } from "@/lib/mmf-assumption";
 import { formatKES } from "@/lib/budget";
@@ -28,8 +29,16 @@ interface LoanDraft {
   name: string;
   balance: string;
   rate: string;
+  /** True while the rate follows the balance (Fuliza); a typed rate turns it off. */
+  rateAuto?: boolean;
   /** Optional one-off charge to close this loan. */
   fee?: string;
+}
+
+/** Fuliza's rate for a typed balance, or "" when none applies yet. */
+function fulizaRateText(balance: string): string {
+  const r = fulizaMonthlyRatePct(Number(balance));
+  return r === null ? "" : String(r);
 }
 
 function emptyLoan(id: string): LoanDraft {
@@ -39,7 +48,7 @@ function emptyLoan(id: string): LoanDraft {
 export default function DebtEscapeCalculator() {
   const nextIdRef = useRef(3);
   const [loans, setLoans] = useState<LoanDraft[]>(() => [
-    { id: "1", name: "Fuliza M-PESA", balance: "", rate: "32" },
+    { id: "1", name: "Fuliza M-PESA", balance: "", rate: "", rateAuto: true },
     { id: "2", name: "Tala", balance: "", rate: "13" },
   ]);
   const [budget, setBudget] = useStickyState("jipange:tool:debt-escape:budget", "");
@@ -88,7 +97,16 @@ export default function DebtEscapeCalculator() {
 
   const setLoanField = useCallback(
     (id: string, field: keyof LoanDraft, value: string) => {
-      setLoans((prev) => prev.map((l) => (l.id === id ? { ...l, [field]: value } : l)));
+      setLoans((prev) =>
+        prev.map((l) => {
+          if (l.id !== id) return l;
+          if (field === "rate") return { ...l, rate: value, rateAuto: false };
+          if (field === "balance" && l.rateAuto) {
+            return { ...l, balance: value, rate: fulizaRateText(value) };
+          }
+          return { ...l, [field]: value };
+        }),
+      );
     },
     []
   );
@@ -99,7 +117,9 @@ export default function DebtEscapeCalculator() {
       setLoans((prev) =>
         prev.map((l) =>
           l.id === id
-            ? { ...l, name, rate: preset ? String(preset.monthlyRatePct) : l.rate }
+            ? preset && preset.monthlyRatePct === null
+              ? { ...l, name, rateAuto: true, rate: fulizaRateText(l.balance) }
+              : { ...l, name, rateAuto: false, rate: preset ? String(preset.monthlyRatePct) : l.rate }
             : l
         )
       );
@@ -120,7 +140,7 @@ export default function DebtEscapeCalculator() {
 
   function handleReset() {
     setLoans([
-      { id: "1", name: "Fuliza M-PESA", balance: "", rate: "32" },
+      { id: "1", name: "Fuliza M-PESA", balance: "", rate: "", rateAuto: true },
       { id: "2", name: "Tala", balance: "", rate: "13" },
     ]);
     setBudget("");

@@ -9,8 +9,11 @@ import { finiteOr } from "./money";
 
 /** Approximate effective monthly rates for common Kenyan mobile lenders.
  *  Rates are estimates — always verify the current rate in the lender's app. */
-export const PRESET_LENDERS: { name: string; monthlyRatePct: number }[] = [
-  { name: "Fuliza M-PESA", monthlyRatePct: 32 }, // 1.083%/day × 30
+export const PRESET_LENDERS: { name: string; monthlyRatePct: number | null }[] = [
+  // null: Fuliza's fee is a flat sum per balance band, so its monthly rate
+  // depends on the balance. See fulizaMonthlyRatePct in lib/fuliza.ts. The
+  // old flat 32% (1.083%/day) is the model lib/fuliza.ts documents as wrong.
+  { name: "Fuliza M-PESA", monthlyRatePct: null },
   { name: "Tala", monthlyRatePct: 13 },
   { name: "Branch", monthlyRatePct: 12 },
   { name: "Zenka", monthlyRatePct: 10 },
