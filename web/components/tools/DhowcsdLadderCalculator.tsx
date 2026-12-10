@@ -301,6 +301,18 @@ export default function DhowcsdLadderCalculator() {
               back <em>below</em> the quote. Every figure above is the net, after tax. Rates come
               from the {attribution()}, and reset at each auction. <RouteBadge />
             </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
+              Where that tax comes from, and what the Central Bank deducts on bonds:{" "}
+              <a
+                href="https://mwangazayield.org/insights/withholding-tax/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent-ink underline underline-offset-2"
+              >
+                read the research paper on Mwangaza Yield
+              </a>
+              .
+            </p>
           </div>
 
           <CalculatorDisclaimer payroll={false}
