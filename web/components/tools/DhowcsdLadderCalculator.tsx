@@ -311,6 +311,15 @@ export default function DhowcsdLadderCalculator() {
               >
                 read the research paper on Mwangaza Yield
               </a>
+              . To see what bills and money funds pay after tax and inflation, there is{" "}
+              <a
+                href="https://mwangazayield.org/insights/what-you-really-earn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent-ink underline underline-offset-2"
+              >
+                a second paper
+              </a>
               .
             </p>
           </div>
