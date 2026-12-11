@@ -108,7 +108,11 @@ describe("DhowCSD ladder: a plan CBK would actually accept", () => {
    */
   it("takes the per-bill minimum from the feed, not a hardcoded guess", () => {
     expect(DHOWCSD_BILL_MINIMUM).toBe(TBILL_RATES[0].minInvestmentKES);
-    expect(DHOWCSD_BILL_MINIMUM).toBeGreaterThanOrEqual(100_000);
+    // CBK's own Treasury bills page and results notices (read 11 Dec 2026) state a
+    // minimum face value of Kshs 50,000 for non-competitive bids and Kshs 2,000,000
+    // for competitive bids, in denominations of 50,000. An earlier 100,000 here came
+    // from the feed, which was wrong; the feed was corrected at the source.
+    expect(DHOWCSD_BILL_MINIMUM).toBeGreaterThanOrEqual(50_000);
   });
 
   it("requires enough capital that every rung clears the minimum", () => {

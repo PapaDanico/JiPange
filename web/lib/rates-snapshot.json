@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-05T00:00:00+00:00",
+  "generatedAt": "2026-12-10T00:00:00+00:00",
   "pipelineRanAt": "2026-08-19T15:49:06.097414+00:00",
   "publisher": "Mwangaza Yield",
   "homepage": "https://mwangazayield.org",
@@ -15,41 +15,41 @@
   "tbills": [
     {
       "tenorDays": 91,
-      "quotedDiscountRate": 8.7493,
-      "grossEAY": 9.0409,
-      "netEAY": 7.6471,
+      "quotedDiscountRate": 8.749,
+      "grossEAY": 9.0405,
+      "netEAY": 7.6468,
       "whtRate": 0.15,
-      "pricePer100": 97.8652,
-      "auctionDate": "2026-12-03",
-      "nextAuctionDate": "2026-12-10",
-      "minInvestmentKES": 100000,
-      "source": "CBK auction, 3 Dec 2026, entered by hand",
+      "pricePer100": 97.8653,
+      "auctionDate": "2026-12-10",
+      "nextAuctionDate": "2026-12-17",
+      "minInvestmentKES": 50000,
+      "source": "CBK auction, 10 Dec 2026, entered by hand",
       "via": "cbk-home"
     },
     {
       "tenorDays": 182,
-      "quotedDiscountRate": 8.809,
-      "grossEAY": 9.0035,
-      "netEAY": 7.6282,
+      "quotedDiscountRate": 8.8082,
+      "grossEAY": 9.0027,
+      "netEAY": 7.6275,
       "whtRate": 0.15,
-      "pricePer100": 95.7924,
-      "auctionDate": "2026-12-03",
-      "nextAuctionDate": "2026-12-10",
-      "minInvestmentKES": 100000,
-      "source": "CBK auction, 3 Dec 2026, entered by hand",
+      "pricePer100": 95.7927,
+      "auctionDate": "2026-12-10",
+      "nextAuctionDate": "2026-12-17",
+      "minInvestmentKES": 50000,
+      "source": "CBK auction, 10 Dec 2026, entered by hand",
       "via": "cbk-home"
     },
     {
       "tenorDays": 364,
-      "quotedDiscountRate": 8.9841,
-      "grossEAY": 8.9852,
-      "netEAY": 7.6373,
+      "quotedDiscountRate": 8.9871,
+      "grossEAY": 8.9882,
+      "netEAY": 7.6398,
       "whtRate": 0.15,
-      "pricePer100": 91.7772,
-      "auctionDate": "2026-12-03",
-      "nextAuctionDate": "2026-12-10",
-      "minInvestmentKES": 100000,
-      "source": "CBK auction, 3 Dec 2026, entered by hand",
+      "pricePer100": 91.7747,
+      "auctionDate": "2026-12-10",
+      "nextAuctionDate": "2026-12-17",
+      "minInvestmentKES": 50000,
+      "source": "CBK auction, 10 Dec 2026, entered by hand",
       "via": "cbk-home"
     }
   ],
@@ -57,8 +57,8 @@
     "centralBankRate": {
       "value": 8.75,
       "unit": "%",
-      "date": "2026-10-07",
-      "lastChecked": "2026-10-15",
+      "date": "2026-12-09",
+      "lastChecked": "2026-12-09",
       "source": "CBK",
       "fallback": false,
       "via": "supplied-document"
@@ -67,37 +67,37 @@
       "value": 7.6,
       "unit": "% y/y",
       "date": "2026-11-30",
-      "lastChecked": "2026-12-05",
+      "lastChecked": "2026-12-09",
       "source": "CBK",
       "fallback": false,
       "via": "cbk-home"
     },
     "inflationCore": {
-      "value": 4.3,
+      "value": 4.6,
       "unit": "% y/y",
-      "date": "2026-10-31",
-      "lastChecked": "2026-11-01",
+      "date": "2026-11-30",
+      "lastChecked": "2026-12-09",
       "source": "CBK",
       "fallback": false,
       "via": "supplied-document"
     },
     "inflationNonCore": {
-      "value": 15.1,
+      "value": 15.5,
       "unit": "% y/y",
-      "date": "2026-10-31",
-      "lastChecked": "2026-11-01",
+      "date": "2026-11-30",
+      "lastChecked": "2026-12-09",
       "source": "CBK",
       "fallback": false,
       "via": "supplied-document"
     },
     "usdKes": {
-      "value": 130.16,
+      "value": 130.12,
       "unit": "KES/USD",
-      "date": "2026-12-03",
-      "lastChecked": "2026-12-05",
+      "date": "2026-12-09",
+      "lastChecked": "2026-12-10",
       "source": "CBK indicative",
       "fallback": false,
-      "via": "cbk-home"
+      "via": "supplied-document"
     }
   },
   "bondAuctionBenchmarks": {
@@ -128,18 +128,18 @@
         "label": "7–12y",
         "fromYears": 7,
         "toYears": 12,
-        "auctions": 9,
-        "medianClearingRate": 12.734,
+        "auctions": 10,
+        "medianClearingRate": 12.737,
         "lowClearingRate": 12.184,
         "highClearingRate": 13.312,
-        "latestAuctionDate": "2026-11-18"
+        "latestAuctionDate": "2026-12-09"
       },
       {
         "label": "12–20y",
         "fromYears": 12,
         "toYears": 20,
-        "auctions": 19,
-        "medianClearingRate": 13.593,
+        "auctions": 18,
+        "medianClearingRate": 13.597,
         "lowClearingRate": 12.688,
         "highClearingRate": 14.34,
         "latestAuctionDate": "2026-11-18"
@@ -148,8 +148,8 @@
         "label": "20y+",
         "fromYears": 20,
         "toYears": 40,
-        "auctions": 9,
-        "medianClearingRate": 14.127,
+        "auctions": 8,
+        "medianClearingRate": 14.155,
         "lowClearingRate": 12.949,
         "highClearingRate": 14.617,
         "latestAuctionDate": "2026-11-04"
@@ -157,7 +157,7 @@
     ],
     "demand": {
       "auctions": 18,
-      "medianCoverRatio": 1.694,
+      "medianCoverRatio": 1.792,
       "medianAcceptanceRate": 0.706
     }
   }
