@@ -49,7 +49,7 @@ export default function ToolLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-1 flex-col items-center px-6 py-12">
+    <div className="flex flex-1 flex-col items-center px-4 py-6 sm:px-6 sm:py-12">
       <JsonLd data={softwareApplicationJsonLd({ name: title, description, path })} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -76,7 +76,7 @@ export default function ToolLayout({
           The salary tab strip is a legitimate overflow-x-auto scroller, but its
           column expanded to fit every tab instead of letting the strip scroll,
           giving 12px of horizontal page scroll at 360px. Applies to all tools. */}
-      <div className="mt-8 grid w-full max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12 [&>*]:min-w-0">
+      <div className="mt-5 grid w-full max-w-5xl gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12 [&>*]:min-w-0">
         <div className="mx-auto w-full max-w-2xl lg:mx-0 lg:max-w-none">
           {exportAs ? (
             <ExportableSection filename={exportAs} title={title}>
