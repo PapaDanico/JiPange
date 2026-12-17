@@ -82,7 +82,11 @@ describe("weights change the answer, in the right direction", () => {
     // and 364d (7.6387%). Re-checked: all ranking copy still asks
     // bestPayingTenor(); the ladder's "Locked away for a year" hint already
     // says the 91-day rung currently pays more.
-    const EXPECTED_TOP = 91;
+    // 17 Dec 2026 auction: the 364-day (net 7.6497%) is back on top of the
+    // 91-day (7.6471%) and 182-day (7.6245%). Re-checked: every ranking line in
+    // components/, app/ and lib/ asks bestPayingTenor() or
+    // LONGEST_IS_BEST_PAYING; none names a tenor in prose.
+    const EXPECTED_TOP = 364;
     const [y91, y182, y364] = ([91, 182, 364] as const).map((d) => tbillRate(d)!.netEAY);
     const top = y364 >= Math.max(y91, y182) ? 364 : y182 >= y91 ? 182 : 91;
     expect(
