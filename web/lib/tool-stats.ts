@@ -310,7 +310,7 @@ export function fulizaAprAt(principal: number): number {
  * What a month on the example borrowing really costs, as a share of it.
  *
  * The debt page claimed 32% a month on Ksh 1,000. On the real tariff — one
- * access fee, three free days, then Ksh 5 a day plus excise — it is 17.4%.
+ * access fee, three free days, then Ksh 5 a day plus excise — it is 17.2%.
  * Still ruinous; roughly half what we were telling people.
  */
 export function fulizaMonthlyCostPct(): number {

@@ -145,7 +145,7 @@ export default function FulizaCostCalculator() {
               { label: "Daily fee", value: formatKES(result?.dailyFee ?? 0) },
             ]}
             notes={[
-              "Priced on Safaricom's published Fuliza tariff: a flat daily maintenance fee set by balance band, a one-off 1% access fee, and 20% excise duty on both. Balances of Ksh 1,000 or less carry three free days.",
+              "Priced on Safaricom's published Fuliza tariff: a flat daily maintenance fee set by balance band, a one-off 1% access fee, and 20% excise duty on the daily fee. Balances of Ksh 1,000 or less carry three free days.",
               "The APR annualises the daily maintenance fee only. The access fee is a one-off, and annualising it would make a one-day borrowing look like a far more expensive product than it is.",
             ]}
           />

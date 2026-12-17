@@ -38,19 +38,20 @@ describe("the tariff", () => {
     expect(fulizaChargeableDays(FULIZA_GRACE_BALANCE_CEILING + 1, 7)).toBe(7);
   });
 
-  it("adds excise to the access fee as well as the daily fee", () => {
-    // 1% of 1,000 is 10; excise at 20% makes it 12.
-    expect(fulizaAccessFee(1_000)).toBe(12);
+  it("charges the access fee at the published 1%, with no excise added on top", () => {
+    // Safaricom's tariff states excise on the daily fee only; NCBA's key facts
+    // price access at 1% per drawdown. 1% of 1,000 is 10.
+    expect(fulizaAccessFee(1_000)).toBe(10);
   });
 
   it("prices a week on Ksh 1,000 at what a statement would show", () => {
-    /* Access 12, three free days, then four days at 6. Total 36.
+    /* Access 10, three free days, then four days at 6. Total 34.
      * The old model returned 76 for this — more than double. */
     const r = calculateFulizaCost(1_000, 7);
-    expect(r.accessFee).toBe(12);
+    expect(r.accessFee).toBe(10);
     expect(r.chargeableDays).toBe(4);
-    expect(r.totalFee).toBe(36);
-    expect(r.totalRepaid).toBe(1_036);
+    expect(r.totalFee).toBe(34);
+    expect(r.totalRepaid).toBe(1_034);
   });
 
   it("costs only the access fee when repaid inside the grace period", () => {
