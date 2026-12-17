@@ -14,7 +14,11 @@ import { SACCO_MONTHLY_RATE } from "./loan-assumptions";
  *   - balances of Ksh 1,000 or less get THREE FREE DAYS. Repay inside them and
  *     you owe only the access fee;
  *   - there is a one-off 1% access fee the old model omitted entirely;
- *   - 20% excise duty applies to the access fee and to each daily fee.
+ *   - 20% excise duty is charged on each daily fee. The 1% access fee is
+ *     charged as 1%: Safaricom's tariff page states excise on the daily fee
+ *     only, NCBA's key-facts document prices access at "1% per drawdown",
+ *     and the Fuliza terms (clause 17.4, 1 July 2026) say fees are inclusive
+ *     of applicable taxes (re-read 17 Dec 2026; was modelled as 1.2% before).
  *
  * The old model overstated the cost roughly two- to three-fold across most of
  * the range. Ksh 1,000 for a week came out at Ksh 76 against a real Ksh 36.
@@ -42,7 +46,7 @@ import { SACCO_MONTHLY_RATE } from "./loan-assumptions";
 /** One-off, charged on the amount drawn. */
 export const FULIZA_ACCESS_FEE_RATE = 0.01;
 
-/** Excise duty on the access fee and on every daily maintenance fee. */
+/** Excise duty on every daily maintenance fee (not added to the access fee). */
 export const FULIZA_EXCISE_RATE = 0.2;
 
 /**
@@ -80,10 +84,10 @@ export function fulizaDailyFee(balance: number): number {
   return round2(band.fee * (1 + FULIZA_EXCISE_RATE));
 }
 
-/** The one-off access fee, excise included. */
+/** The one-off access fee: 1% of the amount drawn, taxes included. */
 export function fulizaAccessFee(principal: number): number {
   if (principal <= 0) return 0;
-  return round2(principal * FULIZA_ACCESS_FEE_RATE * (1 + FULIZA_EXCISE_RATE));
+  return round2(principal * FULIZA_ACCESS_FEE_RATE);
 }
 
 /** Days on which a maintenance fee is actually charged. */
@@ -96,7 +100,7 @@ export function fulizaChargeableDays(principal: number, days: number): number {
 export interface FulizaCost {
   /** Maintenance fee per chargeable day, excise included. */
   dailyFee: number;
-  /** One-off access fee, excise included. */
+  /** One-off access fee, 1% of the amount drawn. */
   accessFee: number;
   /** Days on which a maintenance fee is charged (grace already deducted). */
   chargeableDays: number;

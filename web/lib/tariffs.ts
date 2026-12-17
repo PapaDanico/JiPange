@@ -76,7 +76,7 @@ export const TARIFFS = {
     product: "Fuliza",
     provider: "Safaricom, with NCBA and KCB",
     governs:
-      "the daily maintenance fee bands, the 1% access fee, the 20% excise duty and the three free days below Ksh 1,000",
+      "the daily maintenance fee bands, the 1% access fee, the 20% excise duty on the daily fee and the three free days below Ksh 1,000",
     url: "https://www.safaricom.co.ke/personal-home/m-pesa/credit-and-savings/fuliza-mobile",
     constantsIn: "lib/fuliza.ts",
     /* Re-verified 11 August 2026 against Safaricom's published Fuliza pages and
@@ -85,12 +85,19 @@ export const TARIFFS = {
      *
      *   band ≤100 free · ≤500 Ksh 2.50 · ≤1,000 Ksh 5 · ≤1,500 Ksh 18
      *   · ≤2,500 Ksh 20 · ≤70,000 Ksh 25   (all before excise)
-     *   one-off access fee 1% · excise 20% on access fee and each daily fee
+     *   one-off access fee 1% · excise 20% on each daily fee (not the access fee)
      *   · three free days on balances of Ksh 1,000 or less · ceiling Ksh 70,000
      *
      * The banded structure dates to the October 2022 restructure. Nothing in
-     * the tariff moved between that verification and this one. */
-    verifiedOn: "2026-08-11",
+     * the tariff moved between that verification and this one.
+     *
+     * Re-verified 17 December 2026 against Safaricom's Fuliza page (last
+     * updated 23 June 2025), its FAQ, NCBA's Fuliza key-facts document and the
+     * Fuliza terms of 1 July 2026. Bands, free days and ceiling unchanged. One
+     * correction: excise is stated on the daily fee only and the access fee is
+     * priced at 1% per drawdown (terms 17.4: fees include applicable taxes), so
+     * the model no longer adds 20% to the access fee. */
+    verifiedOn: "2026-12-17",
     reviewBy: "2027-02-28",
     note: "Fuliza is regressive by construction: the fee is a flat sum per band, so the smallest borrowings carry by far the highest annualised cost. If a future tariff replaces the bands with a percentage, that finding changes and the copy built on it has to change too.",
   },

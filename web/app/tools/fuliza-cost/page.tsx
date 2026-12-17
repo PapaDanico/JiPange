@@ -28,7 +28,7 @@ export default function FulizaCostPage() {
           tone: "caution",
           stat: `${fulizaAprAt(FULIZA_SMALL_BORROW_KES)}%`,
           label: `is the annualised cost of a Ksh ${FULIZA_SMALL_BORROW_KES} overdraft — against ${fulizaAprAt(FULIZA_LARGE_BORROW_KES)}% on Ksh ${FULIZA_LARGE_BORROW_KES.toLocaleString("en-KE")}. The fee is a flat shilling amount per band, so the smallest borrowings cost by far the most.`,
-          source: "Computed by JiPange from the published Fuliza tariff — banded daily fee, 1% access fee, 20% excise",
+          source: "Computed by JiPange from the published Fuliza tariff — banded daily fee plus 20% excise, and a 1% access fee",
         },
         {
           icon: "💡",
