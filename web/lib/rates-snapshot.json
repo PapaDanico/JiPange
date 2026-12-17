@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T00:00:00+00:00",
+  "generatedAt": "2026-12-17T00:00:00+00:00",
   "pipelineRanAt": "2026-08-19T15:49:06.097414+00:00",
   "publisher": "Mwangaza Yield",
   "homepage": "https://mwangazayield.org",
@@ -15,42 +15,42 @@
   "tbills": [
     {
       "tenorDays": 91,
-      "quotedDiscountRate": 8.749,
-      "grossEAY": 9.0405,
-      "netEAY": 7.6468,
+      "quotedDiscountRate": 8.7493,
+      "grossEAY": 9.0409,
+      "netEAY": 7.6471,
       "whtRate": 0.15,
-      "pricePer100": 97.8653,
-      "auctionDate": "2026-12-10",
-      "nextAuctionDate": "2026-12-17",
+      "pricePer100": 97.8652,
+      "auctionDate": "2026-12-17",
+      "nextAuctionDate": "2026-12-24",
       "minInvestmentKES": 50000,
-      "source": "CBK auction, 10 Dec 2026, entered by hand",
-      "via": "cbk-home"
+      "source": "CBK auction, 17 Dec 2026, entered by hand",
+      "via": "supplied-document"
     },
     {
       "tenorDays": 182,
-      "quotedDiscountRate": 8.8082,
-      "grossEAY": 9.0027,
-      "netEAY": 7.6275,
+      "quotedDiscountRate": 8.8048,
+      "grossEAY": 8.9992,
+      "netEAY": 7.6245,
       "whtRate": 0.15,
-      "pricePer100": 95.7927,
-      "auctionDate": "2026-12-10",
-      "nextAuctionDate": "2026-12-17",
+      "pricePer100": 95.7943,
+      "auctionDate": "2026-12-17",
+      "nextAuctionDate": "2026-12-24",
       "minInvestmentKES": 50000,
-      "source": "CBK auction, 10 Dec 2026, entered by hand",
-      "via": "cbk-home"
+      "source": "CBK auction, 17 Dec 2026, entered by hand",
+      "via": "supplied-document"
     },
     {
       "tenorDays": 364,
-      "quotedDiscountRate": 8.9871,
-      "grossEAY": 8.9882,
-      "netEAY": 7.6398,
+      "quotedDiscountRate": 8.9987,
+      "grossEAY": 8.9998,
+      "netEAY": 7.6497,
       "whtRate": 0.15,
-      "pricePer100": 91.7747,
-      "auctionDate": "2026-12-10",
-      "nextAuctionDate": "2026-12-17",
+      "pricePer100": 91.765,
+      "auctionDate": "2026-12-17",
+      "nextAuctionDate": "2026-12-24",
       "minInvestmentKES": 50000,
-      "source": "CBK auction, 10 Dec 2026, entered by hand",
-      "via": "cbk-home"
+      "source": "CBK auction, 17 Dec 2026, entered by hand",
+      "via": "supplied-document"
     }
   ],
   "macro": {
@@ -91,10 +91,10 @@
       "via": "supplied-document"
     },
     "usdKes": {
-      "value": 130.12,
+      "value": 130.41,
       "unit": "KES/USD",
-      "date": "2026-12-09",
-      "lastChecked": "2026-12-10",
+      "date": "2026-12-17",
+      "lastChecked": "2026-12-17",
       "source": "CBK indicative",
       "fallback": false,
       "via": "supplied-document"
