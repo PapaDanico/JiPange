@@ -248,7 +248,7 @@ export default function Home() {
       <LandingInteractivity />
 
       {/* ── Hero ── */}
-      <section className="bg-white border-b border-border py-9 sm:py-16">
+      <section className="bg-white border-b border-border py-7 sm:py-16">
         <div className="mx-auto max-w-[67rem] px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] lg:gap-x-16">
 
@@ -379,7 +379,7 @@ export default function Home() {
       </section>
 
       {/* ── How it works ── */}
-      <section className="bg-canvas py-9 sm:py-16">
+      <section className="bg-canvas py-7 sm:py-16">
         <div className="mx-auto max-w-[67rem] px-4 sm:px-6">
           <div className="mb-8">
             <p className="mb-1.5 text-sm font-bold text-accent-ink">
@@ -417,7 +417,7 @@ export default function Home() {
       </section>
 
       {/* ── Popular tools ── */}
-      <section className="border-t border-border bg-white py-9 sm:py-16">
+      <section className="border-t border-border bg-white py-7 sm:py-16">
         <div className="mx-auto max-w-[67rem] px-4 sm:px-6">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -464,7 +464,7 @@ export default function Home() {
       </section>
 
       {/* ── Goal planners ── */}
-      <section className="border-t border-border bg-canvas py-9 sm:py-16">
+      <section className="border-t border-border bg-canvas py-7 sm:py-16">
         <div className="mx-auto max-w-[67rem] px-4 sm:px-6">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -516,7 +516,7 @@ export default function Home() {
       </section>
 
       {/* ── Reality band ── */}
-      <section className="bg-shell py-9 sm:py-16">
+      <section className="bg-shell py-7 sm:py-16">
         <div className="mx-auto max-w-[67rem] px-4 sm:px-6">
           <div data-reveal className="mb-10 text-center">
             <p className="mb-2 text-sm font-bold tracking-[0.16em] text-canvas/60">
@@ -577,7 +577,7 @@ export default function Home() {
         </summary>
 
       {/* ── Research findings ── */}
-      <section className="bg-canvas py-9 sm:py-16">
+      <section className="bg-canvas py-7 sm:py-16">
         <div className="mx-auto max-w-[67rem] px-4 sm:px-6">
           <div data-reveal className="mb-6">
             <p className="mb-1.5 text-sm font-bold text-accent-ink">
@@ -601,7 +601,7 @@ export default function Home() {
                 key={card.label}
                 data-reveal
                 data-delay={i % 2 === 1 ? "1" : undefined}
-                className="rounded-2xl border border-border bg-white p-6 shadow-sm"
+                className="rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6"
               >
                 <p
                   className={`text-4xl font-black leading-none tracking-tighter ${
@@ -625,7 +625,7 @@ export default function Home() {
       </section>
 
       {/* ── Narrative ── */}
-      <section className="border-y border-border bg-white py-9 sm:py-16">
+      <section className="border-y border-border bg-white py-7 sm:py-16">
         <div className="mx-auto max-w-[67rem] px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_4fr] lg:items-start lg:gap-16">
 
@@ -738,7 +738,7 @@ export default function Home() {
       </details>
 
       {/* ── CTA band ── */}
-      <section className="bg-primary py-16 sm:py-24">
+      <section className="bg-primary py-12 sm:py-24">
         <div className="mx-auto max-w-[67rem] px-4 sm:px-6 text-center">
           <div data-reveal>
             <h2
