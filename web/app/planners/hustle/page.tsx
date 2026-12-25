@@ -46,10 +46,10 @@ export default function HustlePlannerPage() {
         <h1 className="mt-2 text-2xl font-semibold text-primary lg:text-3xl">{nav.icon} {title}</h1>
         <p className="mt-1 max-w-2xl text-sm text-ink-soft lg:text-base">{description}</p>
         <nav aria-label="Which shape is your income?" className="mt-4 flex flex-wrap gap-2 text-sm">
-          <a href="#cycle" className="inline-flex min-h-11 items-center rounded-full border border-border px-4 hover:bg-primary/5">
+          <a href="#cycle" className="inline-flex min-h-11 flex-1 basis-48 items-center justify-center rounded-full border border-border px-4 hover:bg-primary/5">
             Paid in lumps, per cycle
           </a>
-          <a href="#monthly" className="inline-flex min-h-11 items-center rounded-full border border-border px-4 hover:bg-primary/5">
+          <a href="#monthly" className="inline-flex min-h-11 flex-1 basis-48 items-center justify-center rounded-full border border-border px-4 hover:bg-primary/5">
             Varies month to month
           </a>
         </nav>

@@ -86,7 +86,10 @@ describe("weights change the answer, in the right direction", () => {
     // 91-day (7.6471%) and 182-day (7.6245%). Re-checked: every ranking line in
     // components/, app/ and lib/ asks bestPayingTenor() or
     // LONGEST_IS_BEST_PAYING; none names a tenor in prose.
-    const EXPECTED_TOP = 364;
+    // 24 Dec 2026 auction: the 91-day (net 7.6451%) overtook 364d (7.6358%)
+    // and 182d (7.6150%). Re-checked: ranking copy still asks bestPayingTenor()
+    // or LONGEST_IS_BEST_PAYING; the ladder hint names the 91-day rung from data.
+    const EXPECTED_TOP = 91;
     const [y91, y182, y364] = ([91, 182, 364] as const).map((d) => tbillRate(d)!.netEAY);
     const top = y364 >= Math.max(y91, y182) ? 364 : y182 >= y91 ? 182 : 91;
     expect(
