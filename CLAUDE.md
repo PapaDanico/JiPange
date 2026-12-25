@@ -203,6 +203,8 @@ re-test before relying on either.
 
 ## Deploying, while CI is dead
 
+> **Update, 25 December 2026: GitHub Actions runs again.** GitHub Pro was bought on 23 Dec 2026, so runners are assigned: `Build and Test` and the `Sync rates from Mwangaza Yield` schedule run for real (the sync succeeded from 23 Dec and correctly committed nothing when the feed carried no new rates). A red check is now this PR's failure until shown otherwise. Mwangaza's own scheduled refresh briefly committed failed scrapes to its feed on 23-24 Dec; that was reverted upstream (Mwangaza #525) and its schedule can no longer commit. The section below describes Aug-Dec 2026 and is kept for the history.
+
 **Nothing in GitHub Actions runs, because of account billing.** No runner has
 been assigned since 20 August 2026; every workflow fails in about three seconds
 before a step executes. The account owner confirmed the cause on 11 September
