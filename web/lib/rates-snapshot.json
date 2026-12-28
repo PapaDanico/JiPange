@@ -24,7 +24,7 @@
       "nextAuctionDate": "2026-12-31",
       "minInvestmentKES": 50000,
       "source": "CBK auction, 24 Dec 2026, entered by hand",
-      "via": "supplied-document"
+      "via": "cbk-home"
     },
     {
       "tenorDays": 182,
@@ -37,7 +37,7 @@
       "nextAuctionDate": "2026-12-31",
       "minInvestmentKES": 50000,
       "source": "CBK auction, 24 Dec 2026, entered by hand",
-      "via": "supplied-document"
+      "via": "cbk-home"
     },
     {
       "tenorDays": 364,
@@ -50,7 +50,7 @@
       "nextAuctionDate": "2026-12-31",
       "minInvestmentKES": 50000,
       "source": "CBK auction, 24 Dec 2026, entered by hand",
-      "via": "supplied-document"
+      "via": "cbk-home"
     }
   ],
   "macro": {
