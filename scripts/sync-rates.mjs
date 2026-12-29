@@ -136,6 +136,16 @@ for (const tenor of REQUIRED_TENORS) {
   if (!(row.grossEAY > row.quotedDiscountRate)) {
     fail(`${tenor}-day gross is not above the quoted discount rate — check the feed`);
   }
+  if (row.minInvestmentKES !== null && row.minInvestmentKES !== undefined) {
+    if (
+      typeof row.minInvestmentKES !== "number" ||
+      !Number.isFinite(row.minInvestmentKES) ||
+      row.minInvestmentKES < 10_000 ||
+      row.minInvestmentKES > 5_000_000
+    ) {
+      fail(`${tenor}-day minInvestmentKES ${row.minInvestmentKES} is outside 10,000–5,000,000`);
+    }
+  }
 }
 
 /* ------------------------------------------------- publisher route field */

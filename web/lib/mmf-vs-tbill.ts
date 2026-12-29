@@ -49,10 +49,10 @@ import { assumedMmfYield, MMF_SPREAD_OVER_TBILL_PCT } from "./mmf-assumption";
  *
  * WHAT IS ACTUALLY CERTAIN
  * ------------------------
- * Below the bill's minimum there is no comparison to make. A Treasury bill
- * cannot be bought for less than Ksh 100,000, so under that figure the MMF is
- * not the better option — it is the only one. That fact needs no assumption and
- * is the single most useful thing to tell most readers.
+ * Below the bill's minimum there is no comparison to make. A non-competitive
+ * Treasury bill bid on DhowCSD cannot be less than Ksh 50,000, so under that
+ * figure the MMF is not the better option — it is the only one. That fact needs
+ * no assumption and is the single most useful thing to tell most readers.
  */
 
 /** Withholding tax on interest, both instruments. Kenya, Income Tax Act. */
@@ -128,7 +128,7 @@ export function compareAt(tenorDays: number): Comparison | null {
     billNetPct,
     billGrossPct: bill.grossEAY,
     billTenorDays: tenorDays,
-    billMinimumKES: bill.minInvestmentKES ?? 100_000,
+    billMinimumKES: bill.minInvestmentKES ?? 50_000,
     edgePp,
     assumedSpreadPp: MMF_SPREAD_OVER_TBILL_PCT,
     breakEvenSpreadPp,
