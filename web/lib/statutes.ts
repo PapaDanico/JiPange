@@ -222,11 +222,11 @@ export const STATUTES = {
     // Set by regulations rather than by an annual Act, so there is no fixed
     // cadence to key on. An annual re-read is the discipline instead.
     //
-    // Re-verified August 2026: 2.75% of gross, Ksh 300 monthly minimum, no
-    // upper cap, employee-only, still in force with the SHA transition from
-    // NHIF complete. Corroborated across independent payroll publishers;
-    // sha.go.ke itself is not directly fetchable from this environment.
-    reviewBy: "2026-12-31",
+    // Re-verified December 2026: 2.75% of gross, Ksh 300 monthly minimum, no
+    // upper cap, employee-only, still in force per KRA eCitizen calculator
+    // (ecitizen.kra.go.ke/calculators/nhif-shif-calculators) and independent
+    // 2026 payroll guides.
+    reviewBy: "2027-06-30",
   },
 
   housingLevy: {
@@ -234,12 +234,12 @@ export const STATUTES = {
     governs: "the 1.5% Affordable Housing Levy",
     url: "https://www.parliament.go.ke/",
     effectiveFrom: "2024-03-19",
-    // Re-verified August 2026 against KRA's own public notice on collection of
-    // the levy, plus independent payroll publishers: 1.5% of gross monthly pay
-    // from the employee, matched by 1.5% from the employer, no upper income
-    // cap, effective 19 March 2024 and still in force. The repeal of the 15%
-    // relief also holds — personal relief is the only PAYE relief left.
-    reviewBy: "2026-12-31",
+    // Re-verified December 2026 against KRA eCitizen calculator
+    // (ecitizen.kra.go.ke/calculators/housing-levy-calculator) and Dec 2026
+    // payroll guides: 1.5% employee + 1.5% employer, no upper income cap.
+    // Court of Appeal upheld the levy on 25 Sep 2026 (Supreme Court appeal
+    // pending); deductions remain payable.
+    reviewBy: "2027-06-30",
     note: "No cap, and no relief — the 15% AHL relief was repealed by the Tax Laws (Amendment) Act, 2024.",
   },
 } as const satisfies Record<string, Statute>;
