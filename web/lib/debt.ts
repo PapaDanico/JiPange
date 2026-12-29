@@ -120,6 +120,7 @@ export function calculateDebtStack(
     id: string;
     name: string;
     originalBalance: number;
+    originalRate: number;
     rate: number;
     balance: number;
     interestPaid: number;
@@ -134,6 +135,7 @@ export function calculateDebtStack(
     id: l.id,
     name: l.name,
     originalBalance: l.balance,
+    originalRate: l.monthlyRatePct / 100,
     rate: l.monthlyRatePct / 100,
     balance: l.balance,
     interestPaid: 0,
@@ -216,7 +218,7 @@ export function calculateDebtStack(
   // Paying exactly the monthly interest keeps balances flat, so cost = totalMonthlyInterest * N.
   const interestSavedVsMinOnly = Math.round(Math.max(0, totalMonthlyInterest * month - totalInterestPaid));
 
-  // What the repayment budget grows to in an MMF at 11.8% p.a. for 12 months post-debt-freedom.
+  // What the repayment budget grows to in an MMF at the assumed yield for 12 months post-debt-freedom.
   const r = MMF_ANNUAL_RATE / 12;
   const mmfValue12m =
     r > 0
@@ -228,13 +230,13 @@ export function calculateDebtStack(
   const debtFreeLabel = freeDate.toLocaleDateString("en-KE", { month: "long", year: "numeric" });
 
   const loanDetails: LoanPayoffDetail[] = states.map((s) => {
-    const monthlyRatePct = s.rate * 100;
+    const monthlyRatePct = s.originalRate * 100;
     return {
       id: s.id,
       name: s.name,
       originalBalance: s.originalBalance,
       monthlyRatePct,
-      aprPct: Math.round(((Math.pow(1 + s.rate, 12) - 1) * 100) * 10) / 10,
+      aprPct: Math.round(((Math.pow(1 + s.originalRate, 12) - 1) * 100) * 10) / 10,
       avalancheRank: s.rank,
       totalInterestPaid: Math.round(s.interestPaid),
       settlementFeePaid: Math.round(s.feesPaid),

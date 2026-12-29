@@ -99,18 +99,19 @@ export function futureValueWithStepUp(
   years: number,
   annualStepUpRate: number
 ): { total: number; totalContributed: number } {
-  if (!isSaneRate(annualRate) || !isSaneRate(annualStepUpRate)) {
+  if (!isSaneRate(annualRate) || !isSaneRate(annualStepUpRate) || !Number.isFinite(years) || years <= 0) {
     return { total: 0, totalContributed: 0 };
   }
+  const safeYears = Math.min(years, 200);
   let total = presentValue;
   let totalContributed = presentValue;
   let monthly = firstYearMonthly;
-  for (let year = 0; year < Math.floor(years); year++) {
+  for (let year = 0; year < Math.floor(safeYears); year++) {
     total = futureValue(total, monthly, annualRate, 1);
     totalContributed += monthly * 12;
     monthly *= 1 + annualStepUpRate;
   }
-  const remainder = years - Math.floor(years);
+  const remainder = safeYears - Math.floor(safeYears);
   if (remainder > 0) {
     total = futureValue(total, monthly, annualRate, remainder);
     totalContributed += monthly * 12 * remainder;

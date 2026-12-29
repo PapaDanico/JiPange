@@ -401,9 +401,10 @@ export function planKenyanRetirement(input: RetirementInputs): KenyanRetirement 
   const realReturn = isSaneRate(clean(input.realReturn, REAL_RETURN_DEFAULT))
     ? clean(input.realReturn, REAL_RETURN_DEFAULT)
     : REAL_RETURN_DEFAULT;
-  const medEsc = clean(input.medicalRealEscalation, MEDICAL_REAL_ESCALATION);
-  const decline = clean(input.livingRealDecline, LIVING_REAL_DECLINE);
-  const horizonAge = clean(input.planningHorizonAge, DEFAULT_PLANNING_HORIZON_AGE);
+  const medEscRaw = clean(input.medicalRealEscalation, MEDICAL_REAL_ESCALATION);
+  const medEsc = isSaneRate(medEscRaw) ? medEscRaw : MEDICAL_REAL_ESCALATION;
+  const declineRaw = clean(input.livingRealDecline, LIVING_REAL_DECLINE);
+  const decline = isSaneRate(declineRaw) ? declineRaw : LIVING_REAL_DECLINE;
 
   /* Hoisted rather than sanitised at each use: the first version of this fix
    * cleaned the two ages inside `yearsToRetirement` only, and the four other
@@ -415,6 +416,7 @@ export function planKenyanRetirement(input: RetirementInputs): KenyanRetirement 
      million times to Infinity — which reached every figure in the result.
      `clean` guarantees a number; it cannot guarantee a HUMAN one. */
   const boundedAge = (n: number) => Math.min(Math.max(0, n), MAX_PLAN_AGE);
+  const horizonAge = boundedAge(clean(input.planningHorizonAge, DEFAULT_PLANNING_HORIZON_AGE));
   const retirementAge = boundedAge(clean(input.retirementAge));
   const currentAge = boundedAge(clean(input.currentAge));
 

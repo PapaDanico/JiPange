@@ -42,7 +42,9 @@ export default function NumberField({
   const invalidNumber = !Number.isFinite(num);
   const tooLow = num < min;
   const tooHigh = num > maxAllowed;
-  const hasError = touched && value !== "" && (invalidNumber || tooLow || tooHigh);
+  const hasError =
+    value !== "" &&
+    (invalidNumber || tooHigh || (touched && tooLow));
   const showsCurrency = currency ?? /\(Ksh(?:\/month)?\)/i.test(label);
 
   return (
@@ -63,7 +65,6 @@ export default function NumberField({
           onBlur={() => setTouched(true)}
           onChange={(event) => onChange(event.target.value)}
           onPaste={(e) => {
-            e.preventDefault();
             // Preserve the sign: the former digit-only filter silently changed
             // a pasted debt of -5000 into a positive 5000.
             const pasted = e.clipboardData.getData("text").trim()
@@ -71,13 +72,16 @@ export default function NumberField({
               // dropped; whatever remains must still be a plain number.
               .replace(/^[a-z]{2,4}[. ]*/i, "")
               .replace(/[ ]*(?:[a-z]{2,4}|\/=)[.]?$/i, "")
-              .replace(/,/g, "");
-            if (/^-?[0-9]+(?:[.][0-9]+)?$/.test(pasted)) onChange(pasted);
+              .replace(/[\s,]+/g, "");
+            if (/^-?[0-9]+(?:[.][0-9]+)?$/.test(pasted)) {
+              e.preventDefault();
+              onChange(pasted);
+            }
           }}
           placeholder={placeholder}
           aria-describedby={hasError ? `${id}-error` : undefined}
           aria-invalid={hasError || undefined}
-          className={`h-12 w-full rounded-lg border bg-white text-base focus:outline-none focus:ring-1 ${showsCurrency ? "pl-14" : "pl-4"} ${suffix ? "pr-16" : "pr-4"} ${
+          className={`h-12 w-full rounded-lg border bg-white text-base focus:outline-none focus:ring-1 ${showsCurrency ? "pl-14" : "pl-4"} ${suffix ? "pr-20" : "pr-4"} ${
             hasError
               ? "border-danger focus:border-danger focus:ring-danger"
               : "border-border focus:border-primary focus:ring-primary"
@@ -102,7 +106,7 @@ export default function NumberField({
               ? `That looks too high — enter ${maxAllowed.toLocaleString()} or less`
               : min > 0
               ? `Must be at least ${min.toLocaleString()}`
-              : "Enter a positive number"}
+              : "Enter 0 or more"}
         </p>
       )}
     </div>

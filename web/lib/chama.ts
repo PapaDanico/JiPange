@@ -123,7 +123,9 @@ export function calculateMerryGoRound(
    * else. Hoisting the inner sum made this linear rather than quadratic, but
    * linear in a trillion is still a frozen tab and an array nobody can hold,
    * so the guarantee has to live where the loop does. */
-  const members = Math.min(Math.max(0, Math.floor(memberCount)), MAX_CHAMA_MEMBERS);
+  const members = Number.isFinite(memberCount)
+    ? Math.min(Math.max(0, Math.floor(memberCount)), MAX_CHAMA_MEMBERS)
+    : 0;
   const monthlyPool = members * monthlyContributionPerMember;
   const bufferAmount = monthlyPool * (emergencyBufferPercent / 100);
   const rotationPayout = monthlyPool - bufferAmount;
