@@ -170,7 +170,10 @@ export function calculateChamaInvestment(
   monthlyContributionPerMember: number,
   annualReturnPercent: number
 ): ChamaInvestmentResult {
-  if (memberCount <= 0) {
+  const members = Number.isFinite(memberCount)
+    ? Math.min(Math.max(0, Math.floor(memberCount)), MAX_CHAMA_MEMBERS)
+    : 0;
+  if (members <= 0) {
     return {
       mode: "investment",
       monthlyPool: 0,
@@ -183,7 +186,7 @@ export function calculateChamaInvestment(
     };
   }
 
-  const monthlyPool = memberCount * monthlyContributionPerMember;
+  const monthlyPool = members * monthlyContributionPerMember;
   const annualRate = annualReturnPercent / 100;
   const value1Yr = futureValue(0, monthlyPool, annualRate, 1);
   const value3Yr = futureValue(0, monthlyPool, annualRate, 3);
@@ -195,8 +198,8 @@ export function calculateChamaInvestment(
     value1Yr,
     value3Yr,
     value5Yr,
-    perMemberShare1Yr: value1Yr / memberCount,
-    perMemberShare3Yr: value3Yr / memberCount,
-    perMemberShare5Yr: value5Yr / memberCount,
+    perMemberShare1Yr: value1Yr / members,
+    perMemberShare3Yr: value3Yr / members,
+    perMemberShare5Yr: value5Yr / members,
   };
 }

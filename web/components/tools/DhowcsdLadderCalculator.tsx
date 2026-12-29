@@ -22,7 +22,7 @@ import ResultCard from "./ResultCard";
 import ShareResultButton from "./ShareResultButton";
 import { TBILL_LINKS, MMF_LINKS } from "@/lib/affiliate-links";
 import { verdictFor } from "@/lib/mmf-vs-tbill";
-import { attribution, bestPayingTenor, daysSinceRefresh, isStale } from "@/lib/rates-feed";
+import { attribution, bestPayingTenor, daysSinceRefresh, isStale, nextAuctionDate } from "@/lib/rates-feed";
 
 /**
  * DhowCSD T-Bill laddering: capital split evenly across the 91/182/364-day
@@ -338,6 +338,9 @@ export default function DhowcsdLadderCalculator() {
               isStale()
                 ? `These rates were last refreshed ${daysSinceRefresh()} days ago — check the current CBK auction before bidding.`
                 : "Rates reset at each weekly CBK auction; yours will differ.",
+              ...(nextAuctionDate()
+                ? [`Next scheduled CBK T-bill auction: ${nextAuctionDate()}.`]
+                : []),
               "Yields shown are net of 15% withholding tax.",
             ]}
           />

@@ -48,7 +48,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      aria-label="Main"
+      aria-label="Mobile navigation"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white pb-[env(safe-area-inset-bottom)] sm:hidden print:hidden"
     >
       <div className="mx-auto flex h-16 max-w-md items-stretch">
