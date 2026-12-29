@@ -227,14 +227,17 @@ export const SOURCES = {
    * The ratio barely moves: 7.4% becomes 6.8%. The argument was sound; the
    * arithmetic supporting it was not. Both are now stated from here. */
   bankDepositsTrillionKsh: {
-    value: 6.52,
+    value: 6.67,
     unit: "Ksh trillion of customer deposits in the Kenyan banking sector",
     publisher: "Central Bank of Kenya",
-    title: "Banking sector deposits, four months to April 2026",
-    url: "https://www.centralbank.go.ke/category/banking-sector/",
-    asOf: "2026-04-30",
-    // CBK publishes banking aggregates monthly; a two-quarter grace is generous.
-    reviewBy: "2026-12-31",
+    title: "Monthly Economic Indicators, June 2026 (Kenyan Banking Sector Performance Indicators, gross deposits)",
+    url: "https://centralbank.go.ke/wp-content/uploads/documents/1193178686_MEI-June-2026.pdf",
+    asOf: "2026-06-30",
+    // Read from CBK's PDF on 29 Dec 2026: gross deposits KSh 6,670.4bn at June 2026
+    // (the April 2026 row, 6,525.6bn, is the 6.52 this replaced). The June issue,
+    // posted 16 Sep 2026, was the newest MEI on CBK's site. Monthly series; a
+    // two-quarter grace is generous.
+    reviewBy: "2027-03-31",
   },
 
   mmfAumBillionKsh: {
