@@ -147,6 +147,19 @@ export default function InflationRealityCalculator() {
           </div>
           <ExportCardButton containerRef={resultsRef} filename="inflation-reality" />
           <ProductLinks products={MMF_AND_TBILL_LINKS} heading="Outrun inflation with these instruments" />
+          <p className="text-xs leading-relaxed text-ink-soft">
+            See how inflation erodes long-term pensions and real T-bill returns using RBA survey evidence and exact
+            Fisher arithmetic:{" "}
+            <a
+              href="https://mwangazayield.org/insights/retirement-in-real-terms/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-accent-ink underline underline-offset-2"
+            >
+              read the Kenyan pensions in real terms paper on Mwangaza Yield
+            </a>
+            .
+          </p>
         </>
       )}
     </div>
