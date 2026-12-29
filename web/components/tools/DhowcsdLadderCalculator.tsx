@@ -320,7 +320,16 @@ export default function DhowcsdLadderCalculator() {
               >
                 a second paper
               </a>
-              .
+              , and{" "}
+              <a
+                href="https://mwangazayield.org/insights/bond-auctions-2026/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent-ink underline underline-offset-2"
+              >
+                a review of every 2026 Treasury bond auction
+              </a>{" "}
+              for what longer money paid.
             </p>
           </div>
 
