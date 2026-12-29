@@ -134,8 +134,11 @@ export const SOURCES = {
     title: "RBA Statistical Digest 2024",
     url: "https://www.rba.go.ke/publications/",
     asOf: "2024-12-31",
-    // The digest is annual.
-    reviewBy: "2026-12-31",
+    // The digest is annual. Re-checked Dec 2026: RBA Statistical Digest 2025
+    // (published Jul 2026) exists; no revised headline active-contribution %
+    // was surfaced in public summaries, so 81% is carried forward pending a
+    // full digest PDF read.
+    reviewBy: "2027-06-30",
   },
 
   /* What replaced "65% of pensioners are dissatisfied".
@@ -180,7 +183,10 @@ export const SOURCES = {
     title: "Retirement benefits industry brief, half-year to 30 June 2025",
     url: "https://www.rba.go.ke/publications/",
     asOf: "2025-06-30",
-    reviewBy: "2026-12-31",
+    // Re-checked Dec 2026: RBA Industry Brief June 2026 confirms total AUM
+    // reached KSh 3.167tn; no revised working-age enrolment % was published in
+    // the release summaries, so 26.5% is carried forward pending full PDF read.
+    reviewBy: "2027-06-30",
     note: "Enrolled members, active and dormant.",
   },
 
@@ -188,11 +194,13 @@ export const SOURCES = {
     value: 18.1,
     unit: "million Kenyans working in the informal sector",
     publisher: "KNBS",
-    title: "Economic Survey 2024",
-    url: "https://www.knbs.or.ke/economic-survey/",
-    asOf: "2023-12-31",
-    // The Economic Survey is annual, published around May.
-    reviewBy: "2026-12-31",
+    title: "Economic Survey 2026",
+    url: "https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf",
+    asOf: "2025-12-31",
+    // Re-verified Dec 2026 against Economic Survey 2026 (published 30 Apr 2026):
+    // 21.6m total recorded employment excluding small-scale agriculture; 18.1m
+    // informal (87.2% of the 822,100 new jobs created in 2025).
+    reviewBy: "2027-06-30",
   },
 
   fulizaUsersMillions: {
@@ -241,18 +249,17 @@ export const SOURCES = {
   },
 
   mmfAumBillionKsh: {
-    value: 442.2,
+    value: 460,
     unit: "Ksh billion of assets under management in money market funds",
     publisher: "Capital Markets Authority",
-    title: "Collective Investment Schemes Quarterly Report, quarter ended 31 March 2026",
-    url: "https://www.cma.or.ke/",
-    asOf: "2026-03-31",
-    // The CMA reports QUARTERLY. Our citation line read "CMA Collective
-    // Investment Schemes, July 2026" — a month in which no such report exists.
-    // A citation that names a date the publisher never publishes on is a
-    // citation nobody has ever followed.
-    reviewBy: "2026-12-31",
-    note: "51.9% of the Ksh 851.7bn total CIS industry at the same date.",
+    title: "Collective Investment Schemes Quarterly Report, quarter ended 30 June 2026",
+    url: "https://www.cmarcp.or.ke/images/Docs/cisreports/2026/CISReportQ2-2026.pdf",
+    asOf: "2026-06-30",
+    // Updated Dec 2026 from CMA Q2 2026 CIS report: MMFs reached KSh 460bn
+    // (49% of the KSh 948.7bn total CIS industry as of 30 June 2026), up from
+    // KSh 442.2bn (51.9% of KSh 851.7bn) in Q1 2026.
+    reviewBy: "2027-03-31",
+    note: "49% of the Ksh 948.7bn total CIS industry at the same date.",
   },
 
   /* CBK Bank Supervision Annual Report 2025 — the year to 31 December 2025.
