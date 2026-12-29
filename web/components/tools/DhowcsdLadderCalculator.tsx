@@ -22,7 +22,7 @@ import ResultCard from "./ResultCard";
 import ShareResultButton from "./ShareResultButton";
 import { TBILL_LINKS, MMF_LINKS } from "@/lib/affiliate-links";
 import { verdictFor } from "@/lib/mmf-vs-tbill";
-import { attribution, bestPayingTenor, daysSinceRefresh, isStale } from "@/lib/rates-feed";
+import { attribution, bestPayingTenor, bondAuctionBands, daysSinceRefresh, isStale, nextAuctionDate } from "@/lib/rates-feed";
 
 /**
  * DhowCSD T-Bill laddering: capital split evenly across the 91/182/364-day
@@ -58,6 +58,7 @@ const TENORS = [91, 182, 364] as const;
  */
 const BEST_PAYING = bestPayingTenor();
 const LONGEST_IS_BEST_PAYING = BEST_PAYING.tenorDays === 364;
+const BOND_BANDS = bondAuctionBands();
 
 const PRESETS: { id: string; label: string; hint: string; weights: TenorWeights }[] = [
   { id: "even", label: "Even ladder", hint: "A third in each — steady quarterly maturities", weights: { 91: 1, 182: 1, 364: 1 } },
@@ -333,11 +334,39 @@ export default function DhowcsdLadderCalculator() {
             </p>
           </div>
 
+          {BOND_BANDS && (
+            <div className="rounded-2xl border border-border bg-white p-4">
+              <p className="text-sm font-semibold text-ink">
+                Looking past 1 year? Recent Treasury bond auctions
+              </p>
+              <p className="mt-1 text-xs text-ink-soft">
+                Median gross clearing rates by remaining term over the last {BOND_BANDS.windowDays}{" "}
+                days (FXD bonds lose 10–15% WHT on coupons; IFBs are 0%).
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {BOND_BANDS.bands.map((b) => (
+                  <div key={b.label} className="rounded-xl bg-canvas p-2.5 text-center">
+                    <p className="text-xs font-medium text-ink-soft">{b.label}</p>
+                    <p className="mt-0.5 text-base font-semibold text-primary">
+                      {b.medianClearingRate!.toFixed(2)}%
+                    </p>
+                    <p className="text-[11px] text-faint">
+                      {b.auctions} auction{b.auctions === 1 ? "" : "s"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <CalculatorDisclaimer payroll={false}
             extraNotes={[
               isStale()
                 ? `These rates were last refreshed ${daysSinceRefresh()} days ago — check the current CBK auction before bidding.`
                 : "Rates reset at each weekly CBK auction; yours will differ.",
+              ...(nextAuctionDate()
+                ? [`Next scheduled CBK T-bill auction: ${nextAuctionDate()}.`]
+                : []),
               "Yields shown are net of 15% withholding tax.",
             ]}
           />

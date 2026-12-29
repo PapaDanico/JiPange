@@ -35,7 +35,7 @@ export default function DataControls() {
     anchor.href = url;
     anchor.download = backupFilename();
     anchor.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     const count = Object.keys(snapshot.data).length;
     setNotice({ tone: "success", text: `Backup downloaded — ${count} item${count === 1 ? "" : "s"}. Keep the file somewhere safe.` });
   }
@@ -102,7 +102,6 @@ export default function DataControls() {
         <button
           type="button"
           onClick={handleClear}
-          onBlur={() => setConfirmingClear(false)}
           className={`inline-flex h-11 w-full items-center justify-center rounded-full px-5 sm:w-auto text-sm font-medium transition-colors ${
             confirmingClear
               ? "bg-danger text-white"
@@ -111,6 +110,15 @@ export default function DataControls() {
         >
           {confirmingClear ? "Tap again to erase everything" : "Delete everything"}
         </button>
+        {confirmingClear && (
+          <button
+            type="button"
+            onClick={() => setConfirmingClear(false)}
+            className="inline-flex h-11 w-full items-center justify-center rounded-full border border-border px-5 sm:w-auto text-sm font-medium text-ink-soft transition-colors hover:bg-neutral-50"
+          >
+            Cancel
+          </button>
+        )}
       </div>
 
       <div aria-live="polite">

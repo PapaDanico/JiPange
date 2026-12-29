@@ -358,3 +358,16 @@ export function attribution(): string {
 export function bestPayingTenor(): TBillRate {
   return TBILL_RATES.reduce((best, r) => (r.netEAY > best.netEAY ? r : best));
 }
+
+/** Next scheduled CBK T-bill auction date from the snapshot, or null if absent. */
+export function nextAuctionDate(): string | null {
+  return TBILL_RATES.find((r) => Boolean(r.nextAuctionDate))?.nextAuctionDate ?? null;
+}
+
+/** Recent Treasury bond auction bands (bucketed by remaining term) with enough auctions to quote. */
+export function bondAuctionBands(): { windowDays: number; bands: BondBand[] } | null {
+  const raw = feed.bondAuctionBenchmarks;
+  if (!raw || !Array.isArray(raw.bands)) return null;
+  const bands = raw.bands.filter((b) => typeof b.medianClearingRate === "number" && b.auctions > 0);
+  return bands.length > 0 ? { windowDays: raw.windowDays, bands } : null;
+}

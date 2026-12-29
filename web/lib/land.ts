@@ -67,8 +67,26 @@ export function conveyancingScaleFee(price: number): number {
 
 export function calculateLandPurchase(input: LandPurchaseInput): LandCostBreakdown {
   const { plotPriceKes: price, landType, usesAgent } = input;
-
   const stampDutyRatePct = landType === "agricultural" ? 2 : 4;
+
+  if (!Number.isFinite(price) || price <= 0) {
+    return {
+      plotPrice: 0,
+      stampDuty: 0,
+      stampDutyRatePct,
+      legalFees: 0,
+      legalFeesRatePct: 0,
+      valuationFee: 0,
+      titleTransferFee: 0,
+      landSearchFee: 0,
+      surveyFee: 0,
+      agentCommission: 0,
+      totalTransactionCosts: 0,
+      grandTotal: 0,
+      hiddenCostPct: 0,
+    };
+  }
+
   const stampDuty = Math.round(price * (stampDutyRatePct / 100));
 
   /* Conveyancing, on the Advocates Remuneration Order scale.

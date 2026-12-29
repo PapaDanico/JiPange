@@ -86,7 +86,12 @@ const readCache = new Map<string, CacheEntry>();
  *  their own dynamic keys (e.g. useStickyState's per-field tool inputs). */
 export function readAny<T>(key: string): T | null {
   if (!isBrowser()) return null;
-  const raw = window.localStorage.getItem(key);
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
   const cached = readCache.get(key);
   if (cached && cached.raw === raw) return cached.parsed as T | null;
   let parsed: T | null = null;
@@ -105,16 +110,25 @@ export function readAny<T>(key: string): T | null {
  *  (avoiding an unnecessary re-parse) and notifies subscribers. */
 export function writeAny<T>(key: string, value: T): void {
   if (!isBrowser()) return;
-  const raw = JSON.stringify(value);
-  window.localStorage.setItem(key, raw);
-  readCache.set(key, { raw, parsed: value });
+  try {
+    const raw = JSON.stringify(value);
+    window.localStorage.setItem(key, raw);
+    readCache.set(key, { raw, parsed: value });
+  } catch {
+    // Storage full or disabled (private mode / restricted WebView).
+    return;
+  }
   notifyChange();
 }
 
 /** Removes a key, invalidates its cache entry, and notifies subscribers. */
 export function removeAny(key: string): void {
   if (!isBrowser()) return;
-  window.localStorage.removeItem(key);
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Ignore storage errors when clearing.
+  }
   readCache.delete(key);
   notifyChange();
 }

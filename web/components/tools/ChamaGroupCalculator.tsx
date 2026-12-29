@@ -264,7 +264,7 @@ export default function ChamaGroupCalculator() {
           </div>
 
           <ShareResultButton
-            message={`🤝 *Our Chama Rotation*\n\nMembers: ${members}\nMonthly contribution: ${formatKES(amountOrZero(contribution))} each\nMonthly pool: ${formatKES(mgr.monthlyPool)}\nRotation payout: ${formatKES(mgr.rotationPayout)}\nCycle: ${mgr.cycleMonths} months\n\nSimulate yours → jipangefinance.org/tools/chama`}
+            message={`🤝 *Our Chama Rotation*\n\nMembers: ${members}\nMonthly contribution: ${formatKES(amountOrZero(contribution))} each\nMonthly pool: ${formatKES(mgr.monthlyPool)}\nWelfare buffer: ${bufferPercent}% (${formatKES(mgr.emergencyFundPerCycle)}/cycle)\nRotation payout: ${formatKES(mgr.rotationPayout)}\nCycle: ${mgr.cycleMonths} months\nSlot 1 vs slot ${mgr.cycleMonths} timing value: ~${formatKES(Math.round(mgr.firstVersusLastKES))}\n\nSimulate yours → jipangefinance.org/tools/chama`}
           />
         </div>
       )}

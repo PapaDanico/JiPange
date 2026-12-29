@@ -65,7 +65,7 @@ export function calculateShaHealth(input: ShaInput): ShaResult {
   // preset selector never sends this, but the exported function has no
   // schema of its own, so a bad direct caller shouldn't get a nonsensical
   // "0 members" label.
-  const familySize = Math.max(1, input.familySize);
+  const familySize = Number.isFinite(input.familySize) ? Math.max(1, input.familySize) : 1;
 
   const computed = round2(grossMonthlyIncome * SHIF_RATE);
   const monthlyContribution = Math.max(computed, MONTHLY_FLOOR);

@@ -35,7 +35,7 @@ const withPWAConfig = withPWA({
    * and the page still serves from cache. What is given up is only the
    * pre-warming of CSS/JS that this regex was supposed to do and did badly. */
   aggressiveFrontEndNavCaching: false,
-  reloadOnOnline: true,
+  reloadOnOnline: false,
   workboxOptions: {
     disableDevLogs: true,
   },

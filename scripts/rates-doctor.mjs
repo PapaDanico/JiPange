@@ -154,5 +154,34 @@ if (!process.argv.includes("--offline")) {
   }
 }
 
+if (snap.pipelineRanAt && snap.generatedAt) {
+  const lagDays = Math.floor(
+    (new Date(snap.generatedAt).getTime() - new Date(snap.pipelineRanAt).getTime()) / 86_400_000,
+  );
+  if (Number.isFinite(lagDays) && lagDays > 14) {
+    console.log(
+      `note  upstream pipelineRanAt (${snap.pipelineRanAt.slice(0, 10)}) lags generatedAt ` +
+        `(${snap.generatedAt.slice(0, 10)}) by ${lagDays} days`,
+    );
+  }
+}
+
+for (const rel of ["web/lib/sources.ts", "web/lib/statutes.ts"]) {
+  try {
+    const src = readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
+    const dates = [...src.matchAll(/reviewBy:\s*"(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
+    const soon = dates.filter((d) => {
+      const daysLeft = Math.ceil((new Date(`${d}T00:00:00Z`).getTime() - Date.now()) / 86_400_000);
+      return daysLeft <= 14;
+    });
+    if (soon.length > 0) {
+      const unique = [...new Set(soon)].sort();
+      console.log(`note  ${rel} has ${soon.length} reviewBy deadline(s) within 14 days: ${unique.join(", ")}`);
+    }
+  } catch {
+    // Ignore missing files when running outside full repo checkout.
+  }
+}
+
 console.log(sick ? "\nrates doctor: ATTENTION NEEDED" : "\nrates doctor: healthy");
 process.exit(sick ? 1 : 0);
