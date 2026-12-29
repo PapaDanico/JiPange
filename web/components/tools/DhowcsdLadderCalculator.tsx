@@ -330,7 +330,25 @@ export default function DhowcsdLadderCalculator() {
               >
                 a review of every 2026 Treasury bond auction
               </a>{" "}
-              for what longer money paid.
+              for what longer money paid. For deeper market context, see{" "}
+              <a
+                href="https://mwangazayield.org/insights/yield-curve-regimes/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent-ink underline underline-offset-2"
+              >
+                yield curve regimes (2008–2026)
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://mwangazayield.org/insights/auction-microstructure/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent-ink underline underline-offset-2"
+              >
+                auction demand regimes &amp; net IFB spreads
+              </a>
+              .
             </p>
           </div>
 
