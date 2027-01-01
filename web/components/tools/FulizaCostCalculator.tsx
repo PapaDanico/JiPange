@@ -1,5 +1,7 @@
 "use client";
 
+import CrossAppHandoffCard from "./CrossAppHandoffCard";
+
 import { positiveAmount, amountOrZero } from "@/lib/money";
 import { useMemo } from "react";
 import { calculateFulizaCost, FULIZA_MAX_LIMIT } from "@/lib/fuliza";
@@ -150,19 +152,14 @@ export default function FulizaCostCalculator() {
             ]}
           />
           <ProductLinks products={MMF_LINKS.slice(0, 2)} heading="Build an emergency float in an MMF instead" />
-          <p className="text-xs leading-relaxed text-ink-soft">
-            Want the full band-by-band APR table (including 20% excise duty on fees) compared against the latest
-            91-day Treasury bill net yield?{" "}
-            <a
-              href="https://mwangazayield.org/insights/fuliza-cost-bands/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-accent-ink underline underline-offset-2"
-            >
-              Read the Fuliza cost bands paper on Mwangaza Yield
-            </a>
-            .
-          </p>
+          <CrossAppHandoffCard
+            title="Compare Fuliza APR vs. recent T-bill yields"
+            description="See the band-by-band APR table (with 20% excise duty) next to the latest 91-day Treasury bill net yield."
+            href="https://mwangazayield.org/tbills/"
+            ctaLabel="T-bill rates"
+            secondaryHref="https://mwangazayield.org/insights/fuliza-cost-bands/"
+            secondaryLabel="Read the paper"
+          />
         </>
       )}
     </div>
