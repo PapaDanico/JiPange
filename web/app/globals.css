@@ -128,6 +128,10 @@ body {
  * Padding rather than min-height: `min-height` on a `display: list-item`
  * element does not carry the marker with the text, so the summary grows away
  * from its own triangle. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
 summary {
   padding-block: 0.25rem;
 }

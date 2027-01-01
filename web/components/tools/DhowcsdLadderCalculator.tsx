@@ -1,5 +1,7 @@
 "use client";
 
+import CrossAppHandoffCard from "./CrossAppHandoffCard";
+
 import { amountOrZero } from "@/lib/money";
 import RouteBadge from "@/components/data/RouteBadge";
 import { useMemo } from "react";
@@ -376,6 +378,15 @@ export default function DhowcsdLadderCalculator() {
               </div>
             </div>
           )}
+
+          <CrossAppHandoffCard
+            title="Build a multi-year bond ladder with recent CBK issues"
+            description="Step past 1-year T-bills to compare FXD &amp; tax-free IFB ladders, coupon calendars, and after-tax cash flows."
+            href={parsed > 0 ? `https://mwangazayield.org/ladder/?capital=${Math.round(parsed)}` : "https://mwangazayield.org/ladder/"}
+            ctaLabel="Open bond ladder"
+            secondaryHref="https://mwangazayield.org/tbills/"
+            secondaryLabel="T-bill rates"
+          />
 
           <CalculatorDisclaimer payroll={false}
             extraNotes={[
