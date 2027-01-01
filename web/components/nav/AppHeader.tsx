@@ -8,6 +8,8 @@ import { useStorageValue } from "@/lib/hooks";
 import NavDropdown from "./NavDropdown";
 import PlannersDropdownPanel from "./PlannersDropdownPanel";
 import CalculatorsDropdownPanel from "./CalculatorsDropdownPanel";
+import { CommandPaletteHost, JIPANGE_OPEN_PALETTE_EVENT } from "./CommandPalette";
+import { SearchIcon } from "./NavIcons";
 
 export default function AppHeader() {
   const pathname = usePathname();
@@ -121,7 +123,7 @@ export default function AppHeader() {
             </NavDropdown>
           </div>
           <div className="hidden sm:block">
-            <NavDropdown label="Calculators" active={underPath("/tools")}>
+            <NavDropdown label="Calculators" active={underPath("/tools")} panelClassName="w-[34rem]">
               <CalculatorsDropdownPanel />
             </NavDropdown>
           </div>
@@ -134,18 +136,32 @@ export default function AppHeader() {
               {label}
             </Link>
           ))}
-          <Link
-            href={cta.href}
-            className={`ml-auto inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-semibold text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink ${
-              pathname === "/"
-                ? "border border-border bg-white hover:border-accent sm:border-0 sm:bg-accent sm:hover:bg-accent-deep"
-                : "bg-accent hover:bg-accent-deep"
-            }`}
-          >
-            {cta.label}
-          </Link>
+          <div className="ml-auto flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => document.dispatchEvent(new CustomEvent(JIPANGE_OPEN_PALETTE_EVENT))}
+              aria-label="Search planners and calculators (⌘K)"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:px-2.5"
+            >
+              <SearchIcon className="h-[18px] w-[18px]" />
+              <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-xs text-faint lg:block">
+                ⌘K
+              </kbd>
+            </button>
+            <Link
+              href={cta.href}
+              className={`inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-semibold text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink ${
+                pathname === "/"
+                  ? "border border-border bg-white hover:border-accent sm:border-0 sm:bg-accent sm:hover:bg-accent-deep"
+                  : "bg-accent hover:bg-accent-deep"
+              }`}
+            >
+              {cta.label}
+            </Link>
+          </div>
         </nav>
       </div>
+      <CommandPaletteHost />
     </header>
   );
 }
