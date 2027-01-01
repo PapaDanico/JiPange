@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T00:00:00+00:00",
-  "pipelineRanAt": "2026-08-19T15:49:06.097414+00:00",
+  "generatedAt": "2027-01-01T00:00:00+00:00",
+  "pipelineRanAt": "2027-01-01T06:37:46.587030+00:00",
   "publisher": "Mwangaza Yield",
   "homepage": "https://mwangazayield.org",
   "notes": {
@@ -58,7 +58,7 @@
       "value": 8.75,
       "unit": "%",
       "date": "2026-12-09",
-      "lastChecked": "2026-12-09",
+      "lastChecked": "2027-01-01",
       "source": "CBK",
       "fallback": false,
       "via": "supplied-document"
@@ -67,7 +67,7 @@
       "value": 7.6,
       "unit": "% y/y",
       "date": "2026-11-30",
-      "lastChecked": "2026-12-09",
+      "lastChecked": "2027-01-01",
       "source": "CBK",
       "fallback": false,
       "via": "cbk-home"
@@ -91,10 +91,10 @@
       "via": "supplied-document"
     },
     "usdKes": {
-      "value": 130.05,
+      "value": 129.9962,
       "unit": "KES/USD",
-      "date": "2026-12-24",
-      "lastChecked": "2026-12-29",
+      "date": "2026-12-29",
+      "lastChecked": "2027-01-01",
       "source": "CBK indicative",
       "fallback": false,
       "via": "cbk-home"
